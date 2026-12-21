@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MA Assa'adah</title>
+    <link id="favicon" rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1ZNDhmSp_OfKL_YygvDOhOHKOJdP3PL0N&sz=w1000">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body {
+            background-color: var(--page-bg);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        /* ==================== VARIABEL TEMA DINAMIS (8 TERANG + 8 GELAP) ==================== */
+        :root {
+            --primary: #064E3B;
+            --primary-light: #059669;
+            --primary-dark: #022c22;
+            --accent: #D97706;
+            --accent-soft: #FCD34D;
+            --page-bg: #f0fdf4;
+            --card-bg: #ffffff;
+            --card-soft: #ecfdf5;
+            --text-main: #064e3b;
+            --text-muted: #475569;
+            --border-color: #d1fae5;
+        }
+        .bg-navy { background-color: var(--primary) !important; }
+        .bg-navy-light { background-color: var(--primary-light) !important; }
+        .text-navy { color: var(--primary) !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .page-section { display: none; animation: fadeIn 0.25s ease-out; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Intro Preloader */
+        #intro-preloader {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 52%, var(--primary-light) 100%) !important;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+        #intro-preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+        #intro-subtitle { color: var(--accent-soft) !important; }
+        #intro-progress-bar {
+            background: linear-gradient(90deg, var(--accent-soft) 0%, var(--accent) 100%) !important;
+        }
+        @keyframes introPulseGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(245, 158, 11, 0.35); }
+            50% { transform: scale(1.06); box-shadow: 0 0 45px rgba(245, 158, 11, 0.7); }
+        }
+        .intro-logo-box {
+            animation: introPulseGlow 1.8s ease-in-out infinite;
+            border-color: var(--accent-soft) !important;
+        }
+        /* Animasi Kartu Guru */
+        @keyframes guruSelectedFloat {
+            0%, 100% { transform: translateY(0) scale(1.03); }
+            50% { transform: translateY(-8px) scale(1.05); }
+        }
+        .guru-card { cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+        .guru-card:hover img { transform: scale(1.04); }
+        .guru-card img { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+        .guru-card-selected {
+            border-color: var(--accent) !important;
+            background: linear-gradient(180deg, var(--card-soft) 0%, var(--card-bg) 100%) !important;
+            box-shadow: 0 12px 28px -8px rgba(245, 158, 11, 0.35) !important;
+        }
+        .guru-card-selected img {
+            animation: guruSelectedFloat 2.4s ease-in-out infinite;
+            border-color: var(--accent) !important;
+            box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.5) !important;
+        }
+        /* Running Text Pengumuman */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .marquee-track { display: inline-block; white-space: nowrap; animation: marqueeScroll 24s linear infinite; }
+        .marquee-track:hover { animation-play-state: paused; }
+        /* Animasi Latar Belakang Hero */
+        @keyframes heroAuraMove {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(24px, -18px) scale(1.12); }
+        }
+        .hero-aura-1 { animation: heroAuraMove 9s ease-in-out infinite; }
+        .hero-aura-2 { animation: heroAuraMove 12s ease-in-out infinite reverse; }
+        @keyframes heroParticleFloat {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            20% { opacity: 0.85; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-130px) translateX(18px); opacity: 0; }
+        }
+        .hero-particle {
+            position: absolute;
+            border-radius: 9999px;
+            background: var(--accent-soft) !important;
+            box-shadow: 0 0 10px var(--accent-soft);
+            animation: heroParticleFloat 7s ease-in infinite;
+        }
+        #hero-overlay-tint {
+            background-color: var(--primary-dark) !important;
+            opacity: 0.42;
+        }
+        @keyframes heroWaveSlide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .hero-wave-track { animation: heroWaveSlide 16s linear infinite; }
+        @keyframes heroSpinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .hero-spin-slow { animation: heroSpinSlow 28s linear infinite; }
+        /* Bingkai 3D Formal & Elegan untuk Foto Kepala Madrasah */
+        .kepsek-frame-wrap { perspective: 1000px; }
+        .kepsek-frame-3d {
+            position: relative;
+            padding: 10px;
+            border-radius: 1.5rem;
+            background: linear-gradient(145deg, var(--accent-soft) 0%, var(--accent) 38%, var(--primary) 72%, var(--primary-dark) 100%);
+            box-shadow:
+                0 22px 38px -12px rgba(2, 44, 34, 0.45),
+                0 10px 18px -6px rgba(245, 158, 11, 0.25),
+                inset 0 2px 3px rgba(255, 255, 255, 0.65),
+                inset 0 -3px 6px rgba(2, 44, 34, 0.55);
+            transform: rotateY(-6deg) rotateX(3deg);
+            transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        }
+        .kepsek-frame-3d::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 1.25rem;
+            border: 1px solid rgba(254, 243, 199, 0.55);
+            pointer-events: none;
+        }
+        .kepsek-frame-3d:hover {
+            transform: rotateY(0deg) rotateX(0deg) translateY(-4px);
+            box-shadow:
+                0 28px 46px -14px rgba(2, 44, 34, 0.52),
+                0 14px 24px -8px rgba(245, 158, 11, 0.35);
+        }
+        #hero-bg-container {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 52%, var(--primary-light) 100%) !important;
+        }
+        #announcement-bar {
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-soft) 50%, var(--accent) 100%) !important;
+            color: var(--primary-dark) !important;
+        }
+        footer {
+            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+        }
+        /* 8 Pilihan Tema MODE TERANG */
+        body.light-emerald { --primary: #064E3B; --primary-light: #059669; --primary-dark: #022c22; --accent: #D97706; --accent-soft: #FCD34D; --page-bg: #f0fdf4; --card-bg: #ffffff; --card-soft: #ecfdf5; --text-main: #064e3b; --border-color: #d1fae5; }
+        body.light-navy { --primary: #0f294a; --primary-light: #1e40af; --primary-dark: #08182e; --accent: #D97706; --accent-soft: #FBBF24; --page-bg: #f1f5f9; --card-bg: #ffffff; --card-soft: #eff6ff; --text-main: #0f172a; --border-color: #cbd5e1; }
+        body.light-maroon { --primary: #7f1d1d; --primary-light: #b91c1c; --primary-dark: #450a0a; --accent: #D97706; --accent-soft: #FCD34D; --page-bg: #fff5f5; --card-bg: #ffffff; --card-soft: #fef2f2; --text-main: #450a0a; --border-color: #fecaca; }
+        body.light-purple { --primary: #4c1d95; --primary-light: #6d28d9; --primary-dark: #2e1065; --accent: #D97706; --accent-soft: #FCD34D; --page-bg: #f5f3ff; --card-bg: #ffffff; --card-soft: #ede9fe; --text-main: #2e1065; --border-color: #ddd6fe; }
+        body.light-teal { --primary: #115e59; --primary-light: #0f766e; --primary-dark: #042f2e; --accent: #ea580c; --accent-soft: #fdba74; --page-bg: #f0fdfa; --card-bg: #ffffff; --card-soft: #ccfbf1; --text-main: #134e4a; --border-color: #99f6e4; }
+        body.light-olive { --primary: #3f6212; --primary-light: #4d7c0f; --primary-dark: #1a2e05; --accent: #b45309; --accent-soft: #fde68a; --page-bg: #f7fee7; --card-bg: #ffffff; --card-soft: #ecfccb; --text-main: #1a2e05; --border-color: #d9f99d; }
+        body.light-sapphire { --primary: #1d4ed8; --primary-light: #2563eb; --primary-dark: #1e3a8a; --accent: #c2410c; --accent-soft: #fed7aa; --page-bg: #f0f7ff; --card-bg: #ffffff; --card-soft: #e0f2fe; --text-main: #0f172a; --border-color: #bfdbfe; }
+        body.light-espresso { --primary: #44403c; --primary-light: #57534e; --primary-dark: #1c1917; --accent: #b45309; --accent-soft: #fcd34d; --page-bg: #fafaf9; --card-bg: #ffffff; --card-soft: #f5f5f4; --text-main: #292524; --border-color: #d6d3d1; }
+        /* ==================== MODE GELAP (8 PILIHAN TEMA) ==================== */
+        body.dark-mode { background-color: var(--page-bg) !important; color: #e2e8f0 !important; }
+        body.dark-mode.dark-blue-gold { --primary: #0b1c36; --primary-light: #1e3a8a; --primary-dark: #050c1a; --accent: #f59e0b; --accent-soft: #fcd34d; --page-bg: #050c1a; --card-bg: #0f2140; --card-soft: #09172e; --border-color: #1e3a5f; }
+        body.dark-mode.dark-emerald-gold { --primary: #022c22; --primary-light: #047857; --primary-dark: #01140f; --accent: #f59e0b; --accent-soft: #fcd34d; --page-bg: #01140f; --card-bg: #062b22; --card-soft: #031c16; --border-color: #065f46; }
+        body.dark-mode.dark-cyber-purple { --primary: #1e1038; --primary-light: #4c1d95; --primary-dark: #0b0517; --accent: #06b6d4; --accent-soft: #67e8f9; --page-bg: #0b0517; --card-bg: #170d2c; --card-soft: #100820; --border-color: #4c1d95; }
+        body.dark-mode.dark-obsidian { --primary: #18181b; --primary-light: #3f3f46; --primary-dark: #09090b; --accent: #eab308; --accent-soft: #fde047; --page-bg: #09090b; --card-bg: #141417; --card-soft: #0f0f12; --border-color: #3f3f46; }
+        body.dark-mode.dark-indigo-rose { --primary: #1e1b4b; --primary-light: #312e81; --primary-dark: #0f0d2b; --accent: #e11d48; --accent-soft: #fda4af; --page-bg: #0f0d2b; --card-bg: #1c1942; --card-soft: #151233; --border-color: #3730a3; }
+        body.dark-mode.dark-forest-amber { --primary: #14261c; --primary-light: #1f3d2b; --primary-dark: #0b1610; --accent: #d97706; --accent-soft: #fcd34d; --page-bg: #0b1610; --card-bg: #16291e; --card-soft: #0f1d15; --border-color: #2d4f3a; }
+        body.dark-mode.dark-charcoal-bronze { --primary: #1c1917; --primary-light: #292524; --primary-dark: #0c0a09; --accent: #c2410c; --accent-soft: #fdba74; --page-bg: #0c0a09; --card-bg: #1c1917; --card-soft: #141210; --border-color: #44403c; }
+        body.dark-mode.dark-horror {
+            --primary: #1a0505;
+            --primary-light: #450a0a;
+            --primary-dark: #080202;
+            --accent: #dc2626;
+            --accent-soft: #f87171;
+            --page-bg: #080202;
+            --card-bg: #140505;
+            --card-soft: #0c0303;
+            --border-color: #521010;
+        }
+        body.dark-mode.dark-horror #hero-bg-container { box-shadow: inset 0 -40px 80px rgba(0, 0, 0, 0.85); }
+        body.dark-mode.dark-horror .text-navy,
+        body.dark-mode.dark-horror h1,
+        body.dark-mode.dark-horror h2 { text-shadow: 0 0 14px rgba(220, 38, 38, 0.45); }
+        body.dark-mode .bg-white { background-color: var(--card-bg) !important; color: #e2e8f0; }
+        body.dark-mode .bg-slate-50 { background-color: var(--card-soft) !important; }
+        body.dark-mode .bg-slate-100 { background-color: rgba(255, 255, 255, 0.08) !important; }
+        body.dark-mode .border-slate-200,
+        body.dark-mode .border-slate-100,
+        body.dark-mode .border-slate-300 { border-color: var(--border-color) !important; }
+        body.dark-mode .text-navy { color: var(--accent-soft) !important; }
+        body.dark-mode .text-slate-600,
+        body.dark-mode .text-slate-500,
+        body.dark-mode .text-slate-700,
+        body.dark-mode .text-slate-800 { color: #cbd5e1 !important; }
+        body.dark-mode footer { border-color: var(--border-color) !important; }
+        body.dark-mode input,
+        body.dark-mode textarea,
+        body.dark-mode select {
+            background-color: var(--card-soft) !important;
+            color: #f8fafc !important;
+            border-color: var(--border-color) !important;
+        }
+        body.dark-mode .guru-card-selected {
+            background: linear-gradient(180deg, var(--primary-light) 0%, var(--card-bg) 100%) !important;
+            border-color: var(--accent-soft) !important;
+        }
+        /* ==================== ANIMASI MATAHARI TERBIT / TERBENAM ==================== */
+        #theme-transition-overlay {
+            position: fixed; inset: 0; z-index: 150; pointer-events: none;
+            display: none; align-items: center; justify-content: center; overflow: hidden;
+        }
+        #theme-transition-overlay.show { display: flex; animation: overlayFadeFlash 1.15s ease forwards; }
+        #theme-transition-overlay.sunrise { background: linear-gradient(to top, rgba(251, 146, 60, 0.78) 0%, rgba(253, 224, 71, 0.52) 42%, rgba(125, 211, 252, 0.35) 100%); }
+        #theme-transition-overlay.sunset { background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(124, 45, 18, 0.62) 48%, rgba(30, 27, 75, 0.82) 100%); }
+        .theme-orb { width: 112px; height: 112px; border-radius: 9999px; position: relative; }
+        .sunrise .theme-orb { background: radial-gradient(circle, #fef08a 0%, #f59e0b 65%, #ea580c 100%); box-shadow: 0 0 70px 26px rgba(251, 191, 36, 0.85); animation: sunRiseAnim 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .sunset .theme-orb { background: radial-gradient(circle, #fed7aa 0%, #f97316 58%, #9a3412 100%); box-shadow: 0 0 65px 22px rgba(249, 115, 22, 0.75); animation: sunSetAnim 1.15s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .theme-horizon { position: absolute; left: 0; right: 0; bottom: 34%; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent); }
+        @keyframes overlayFadeFlash { 0% { opacity: 0; } 22% { opacity: 1; } 72% { opacity: 1; } 100% { opacity: 0; } }
+        @keyframes sunRiseAnim { 0% { transform: translateY(150px) scale(0.72); opacity: 0.3; } 60% { transform: translateY(-24px) scale(1.06); opacity: 1; } 100% { transform: translateY(-58px) scale(1); opacity: 0; } }
+        @keyframes sunSetAnim { 0% { transform: translateY(-52px) scale(1); opacity: 0.95; } 65% { transform: translateY(90px) scale(0.85); opacity: 0.9; } 100% { transform: translateY(165px) scale(0.68); opacity: 0; } }
+        /* ==================== ANIMASI MELINTAS KHUSUS TEMA HOROR ==================== */
+        #horror-ambient-layer { position: fixed; inset: 0; z-index: 35; pointer-events: none; overflow: hidden; display: none; }
+        body.dark-mode.dark-horror #horror-ambient-layer.active { display: block; }
+        .horror-walker {
+            position: absolute; bottom: 12%; left: -140px; opacity: 0.85;
+            filter: drop-shadow(0 0 12px rgba(220, 38, 38, 0.55));
+            will-change: transform; pointer-events: auto; cursor: crosshair;
+            user-select: none; -webkit-user-select: none; transition: filter 0.15s ease;
+        }
+        .horror-walker:hover { filter: drop-shadow(0 0 20px rgba(248, 113, 113, 0.95)); }
+        .horror-walker.dir-rtl { left: auto; right: -140px; }
+        .horror-walker.is-exploding { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+        .horror-particle { position: fixed; border-radius: 9999px; pointer-events: none; z-index: 160; animation: horrorParticleBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .horror-shockwave { position: fixed; width: 24px; height: 24px; margin-left: -12px; margin-top: -12px; border-radius: 9999px; border: 3px solid #f87171; box-shadow: 0 0 18px rgba(239, 68, 68, 0.9); pointer-events: none; z-index: 159; animation: horrorShockwaveAnim 0.45s ease-out forwards; }
+        .horror-boom-text { position: fixed; font-size: 16px; font-weight: 900; color: #fef08a; text-shadow: 0 0 10px #dc2626, 0 2px 4px #000; pointer-events: none; z-index: 161; transform: translate(-50%, -50%); animation: horrorBoomTextAnim 0.6s ease-out forwards; }
+        @keyframes horrorParticleBurst { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.1); opacity: 0; } }
+        @keyframes horrorShockwaveAnim { 0% { transform: scale(0.6); opacity: 0.95; } 100% { transform: scale(4.6); opacity: 0; } }
+        @keyframes horrorBoomTextAnim { 0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; } 100% { transform: translate(-50%, -135%) scale(1.25); opacity: 0; } }
+        @keyframes horrorFlyAcross { 0% { transform: translateX(-120px) translateY(0) scale(0.85); } 25% { transform: translateX(30vw) translateY(-24px) scale(0.95); } 50% { transform: translateX(60vw) translateY(20px) scale(1); } 75% { transform: translateX(90vw) translateY(-18px) scale(0.9); } 100% { transform: translateX(118vw) translateY(0) scale(0.85); } }
+        @keyframes horrorFlyAcrossRTL { 0% { transform: translateX(120px) translateY(0) scaleX(-1) scale(0.85); } 25% { transform: translateX(-30vw) translateY(-24px) scaleX(-1) scale(0.95); } 50% { transform: translateX(-60vw) translateY(20px) scaleX(-1) scale(1); } 75% { transform: translateX(-90vw) translateY(-18px) scaleX(-1) scale(0.9); } 100% { transform: translateX(-118vw) translateY(0) scaleX(-1) scale(0.85); } }
+        @keyframes horrorHopAcross { 0% { transform: translateX(-120px) translateY(0); } 10% { transform: translateX(8vw) translateY(-38px); } 20% { transform: translateX(20vw) translateY(0); } 30% { transform: translateX(32vw) translateY(-38px); } 40% { transform: translateX(44vw) translateY(0); } 50% { transform: translateX(56vw) translateY(-38px); } 60% { transform: translateX(68vw) translateY(0); } 70% { transform: translateX(80vw) translateY(-38px); } 80% { transform: translateX(92vw) translateY(0); } 90% { transform: translateX(104vw) translateY(-38px); } 100% { transform: translateX(118vw) translateY(0); } }
+        @keyframes horrorHopAcrossRTL { 0% { transform: translateX(120px) translateY(0) scaleX(-1); } 10% { transform: translateX(-8vw) translateY(-36px) scaleX(-1); } 20% { transform: translateX(-20vw) translateY(0) scaleX(-1); } 30% { transform: translateX(-32vw) translateY(-36px) scaleX(-1); } 40% { transform: translateX(-44vw) translateY(0) scaleX(-1); } 50% { transform: translateX(-56vw) translateY(-36px) scaleX(-1); } 60% { transform: translateX(-68vw) translateY(0) scaleX(-1); } 70% { transform: translateX(-80vw) translateY(-36px) scaleX(-1); } 80% { transform: translateX(-92vw) translateY(0) scaleX(-1); } 90% { transform: translateX(-104vw) translateY(-36px) scaleX(-1); } 100% { transform: translateX(-118vw) translateY(0) scaleX(-1); } }
+        @keyframes horrorFloatAcross { 0% { transform: translateX(-140px) translateY(0); opacity: 0.25; } 20% { opacity: 0.82; transform: translateX(20vw) translateY(-18px); } 50% { opacity: 0.72; transform: translateX(55vw) translateY(16px); } 80% { opacity: 0.8; transform: translateX(88vw) translateY(-14px); } 100% { transform: translateX(118vw) translateY(0); opacity: 0.2; } }
+        @keyframes horrorFloatAcrossRTL { 0% { transform: translateX(140px) translateY(0) scaleX(-1); opacity: 0.25; } 20% { opacity: 0.82; transform: translateX(-20vw) translateY(-18px) scaleX(-1); } 50% { opacity: 0.72; transform: translateX(-55vw) translateY(16px) scaleX(-1); } 80% { opacity: 0.8; transform: translateX(-88vw) translateY(-14px) scaleX(-1); } 100% { transform: translateX(-118vw) translateY(0) scaleX(-1); opacity: 0.2; } }
+        img { max-width: 100%; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- OVERLAY ANIMASI MATAHARI TERBIT / TERBENAM -->
+    <div id="theme-transition-overlay" aria-hidden="true">
+        <div class="theme-orb"></div>
+        <div class="theme-horizon"></div>
+    </div>
+
+    <!-- LAYER ANIMASI MELINTAS TEMA HOROR -->
+    <div id="horror-ambient-layer" aria-hidden="true"></div>
+
+    <!-- INTRO WEB / PRELOADER -->
+    <div id="intro-preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 text-center">
+        <div class="intro-logo-box w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-white p-3 flex items-center justify-center border-2 mb-5">
+            <img id="intro-logo-img"
+                 src="https://drive.google.com/thumbnail?id=1ZNDhmSp_OfKL_YygvDOhOHKOJdP3PL0N&sz=w1000"
+                 onerror="this.src='https://placehold.co/150x150/fbbf24/064E3B?text=MA'"
+                 alt="Logo MA Assa'adah"
+                 class="w-full h-full object-contain">
+        </div>
+        <h1 id="intro-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-wide">MA Assa'adah</h1>
+        <p id="intro-subtitle" class="text-xs sm:text-sm font-medium mt-1">Berakhlak Mulia, Unggul &amp; Berprestasi</p>
+        <div class="w-48 sm:w-56 h-1.5 bg-white/15 rounded-full overflow-hidden mt-6">
+            <div id="intro-progress-bar" class="h-full rounded-full transition-all duration-100" style="width: 0%;"></div>
+        </div>
+    </div>
+
+    <!-- NAVBAR & PAPAN INFO STATIS -->
+    <header class="bg-navy text-white fixed top-0 left-0 right-0 z-40 shadow-lg border-b border-amber-400/30 w-full">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-2">
+                <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3 text-left group min-w-0">
+                    <img id="nav-logo"
+                         src="https://drive.google.com/thumbnail?id=1ZNDhmSp_OfKL_YygvDOhOHKOJdP3PL0N&sz=w1000"
+                         onerror="this.src='https://placehold.co/100x100/fbbf24/064E3B?text=MA'"
+                         alt="Logo MA Assa'adah"
+                         class="w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl object-contain bg-white p-1 shadow border border-amber-300/60 shrink-0">
+                    <div class="min-w-0">
+                        <div id="nav-nama-sekolah" class="font-extrabold text-sm sm:text-base md:text-lg tracking-tight leading-tight text-white group-hover:text-amber-300 transition truncate">MA Assa'adah</div>
+                        <div id="nav-tagline" class="text-[10px] sm:text-[11px] md:text-xs text-amber-300/90 font-medium truncate max-w-[160px] sm:max-w-[260px] md:max-w-none">Berakhlak Mulia, Unggul &amp; Berprestasi</div>
+                    </div>
+                </button>
+
+                <nav class="hidden lg:flex items-center gap-1 xl:gap-2 shrink-0">
+                    <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition whitespace-nowrap">Beranda</button>
+                    <button type="button" onclick="navigateTo('profil')" data-nav="profil" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition whitespace-nowrap">Profil</button>
+                    <button type="button" onclick="navigateTo('guru')" data-nav="guru" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition whitespace-nowrap">Guru</button>
+                    <button type="button" onclick="navigateTo('fasilitas')" data-nav="fasilitas" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition whitespace-nowrap">Fasilitas</button>
+                    <button type="button" onclick="navigateTo('kegiatan')" data-nav="kegiatan" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition whitespace-nowrap">Kegiatan</button>
+                    <button type="button" onclick="navigateTo('ekskul')" data-nav="ekskul" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold hover:bg-white/10 transition whitespace-nowrap">Ekskul</button>
+                    <button type="button" onclick="toggleTheme()" aria-label="Ganti Mode Gelap/Terang" title="Ganti Mode Gelap / Terang"
+                            class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 flex items-center justify-center transition">
+                        <i class="theme-toggle-icon fa-solid fa-moon text-base"></i>
+                    </button>
+                    <button type="button" onclick="navigateTo('ppdb')" data-nav="ppdb" class="ml-1 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy text-sm font-bold shadow transition whitespace-nowrap">PPDB</button>
+                    <button type="button" onclick="openLoginModal()" class="ml-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-user-shield text-amber-300"></i> Admin
+                    </button>
+                </nav>
+
+                <div class="flex items-center gap-1.5 lg:hidden shrink-0">
+                    <button type="button" onclick="toggleTheme()" aria-label="Ganti Mode Gelap/Terang"
+                            class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300">
+                        <i class="theme-toggle-icon fa-solid fa-moon text-base"></i>
+                    </button>
+                    <button type="button" onclick="toggleMobileMenu()" class="p-2 rounded-lg hover:bg-white/10 text-amber-300" aria-label="Menu">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-light border-t border-white/10 px-4 py-3 space-y-1.5">
+            <button type="button" onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10">Beranda</button>
+            <button type="button" onclick="navigateTo('profil'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10">Profil &amp; Visi Misi</button>
+            <button type="button" onclick="navigateTo('guru'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10">Dewan Guru</button>
+            <button type="button" onclick="navigateTo('fasilitas'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10">Fasilitas</button>
+            <button type="button" onclick="navigateTo('kegiatan'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10">Dokumentasi Kegiatan</button>
+            <button type="button" onclick="navigateTo('ekskul'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-white/10">Ekstrakurikuler</button>
+            <button type="button" onclick="navigateTo('ppdb'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold bg-amber-400 text-navy mt-2">Pendaftaran PPDB</button>
+            <button type="button" onclick="openLoginModal(); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold bg-white/10 text-amber-300">
+                <i class="fa-solid fa-user-shield mr-2"></i>Portal Admin
+            </button>
+        </div>
+
+        <div id="announcement-bar" class="bg-amber-400 text-navy text-xs sm:text-sm font-bold py-1.5 overflow-hidden border-t border-amber-500/40">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-navy text-amber-300 text-[10px] uppercase tracking-wider shrink-0">
+                    <i class="fa-solid fa-bullhorn mr-1"></i>Info
+                </span>
+                <div class="overflow-hidden flex-1 whitespace-nowrap">
+                    <span id="announcement-text" class="marquee-track">Selamat datang di Portal Resmi MA Assa'adah! Pendaftaran PPDB Tahun Ajaran Baru telah dibuka.</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 w-full pt-24 md:pt-28">
+
+        <!-- HALAMAN 1: HOME -->
+        <section id="page-home" class="page-section active">
+            <div id="hero-bg-container" class="relative overflow-hidden text-white py-10 sm:py-14 lg:py-20">
+                <div id="hero-bg-layer" class="pointer-events-none absolute inset-0 overflow-hidden z-0"></div>
+                <div id="hero-overlay-tint" class="pointer-events-none absolute inset-0 z-0"></div>
+
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                        <div class="space-y-4 sm:space-y-5 text-center lg:text-left">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[11px] sm:text-xs font-bold">
+                                <i class="fa-solid fa-graduation-cap"></i> Penerimaan Peserta Didik Baru Dibuka
+                            </span>
+                            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                                Mencetak Generasi <span class="text-amber-400">Islami, Cerdas</span> &amp; Berprestasi
+                            </h1>
+                            <p class="text-slate-100 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                                Selamat datang di portal resmi <strong>MA Assa'adah</strong>. Kami memadukan kurikulum madrasah berkualitas dengan pembinaan akhlakul karimah untuk menyiapkan masa depan gemilang.
+                            </p>
+                            <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 pt-2">
+                                <button type="button" onclick="navigateTo('ppdb')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy font-extrabold text-sm shadow-lg transition">
+                                    Daftar PPDB Sekarang <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                                </button>
+                                <button type="button" onclick="navigateTo('profil')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition">
+                                    Lihat Profil Madrasah
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 sm:space-y-4">
+                            <div class="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-amber-400/40 bg-navy-light group">
+                                <img id="home-foto-sekolah"
+                                     src="https://placehold.co/800x450/064E3B/fbbf24?text=Gedung+MA+Assa'adah"
+                                     onerror="this.src='https://placehold.co/800x450/064E3B/fbbf24?text=Gedung+MA+Assa%27adah'"
+                                     alt="Foto Sekolah MA Assa'adah"
+                                     class="w-full h-52 sm:h-64 md:h-80 lg:h-72 xl:h-80 object-cover transition-opacity duration-500">
+                                <button type="button" onclick="changeHeroSlide(-1)" aria-label="Foto sebelumnya"
+                                        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition">
+                                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                                </button>
+                                <button type="button" onclick="changeHeroSlide(1)" aria-label="Foto berikutnya"
+                                        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition">
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </button>
+                                <div id="hero-slider-dots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5"></div>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+                                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-2.5 sm:p-3 text-center">
+                                    <div id="stat-siswa" class="text-lg sm:text-2xl font-extrabold text-amber-400">320</div>
+                                    <div class="text-[10px] sm:text-[11px] text-slate-100 font-medium">Jumlah Siswa</div>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-2.5 sm:p-3 text-center">
+                                    <div id="stat-guru" class="text-lg sm:text-2xl font-extrabold text-amber-400">24</div>
+                                    <div class="text-[10px] sm:text-[11px] text-slate-100 font-medium">Jumlah Guru</div>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-2.5 sm:p-3 text-center">
+                                    <div id="stat-ekskul" class="text-lg sm:text-2xl font-extrabold text-amber-400">4</div>
+                                    <div class="text-[10px] sm:text-[11px] text-slate-100 font-medium">Ekstrakurikuler</div>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-2.5 sm:p-3 text-center">
+                                    <div id="stat-fasilitas" class="text-lg sm:text-2xl font-extrabold text-amber-400">3</div>
+                                    <div class="text-[10px] sm:text-[11px] text-slate-100 font-medium">Fasilitas</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+                <div class="bg-white rounded-3xl p-5 sm:p-8 md:p-10 shadow-sm border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-center">
+                    <div class="flex justify-center kepsek-frame-wrap py-2">
+                        <div class="kepsek-frame-3d">
+                            <div class="w-48 sm:w-52 md:w-56 aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 border-2 border-white shadow-inner">
+                                <img id="home-foto-kepsek"
+                                     src="https://placehold.co/400x533/064E3B/fbbf24?text=Kepala+Madrasah"
+                                     onerror="this.src='https://placehold.co/400x533/064E3B/fbbf24?text=Kepala+Madrasah'"
+                                     alt="Kepala Madrasah"
+                                     class="w-full h-full object-cover object-top">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2 space-y-2.5 sm:space-y-3 text-center md:text-left">
+                        <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-600">Sambutan Kepala Madrasah</span>
+                        <h2 id="home-nama-kepsek" class="text-xl sm:text-2xl font-extrabold text-navy">H. Ahmad Fauzi, S.Pd.I</h2>
+                        <p id="home-sambutan" class="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line">Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di website resmi MA Assa'adah.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+                <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Kebanggaan Madrasah</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Prestasi Siswa</h2>
+                </div>
+                <div id="grid-prestasi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2: PROFIL -->
+        <section id="page-profil" class="page-section py-10 sm:py-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Mengenal Lebih Dekat</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Profil &amp; Visi Misi</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-navy text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-eye"></i></div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-navy">Visi</h3>
+                        <p id="profil-visi" class="text-slate-600 text-sm leading-relaxed"></p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-amber-400 text-navy flex items-center justify-center text-lg"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-navy">Misi</h3>
+                        <ul id="profil-misi" class="list-disc pl-5 space-y-1.5 text-slate-600 text-sm"></ul>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                    <h3 class="text-base sm:text-lg font-extrabold text-navy mb-4">Informasi Kontak &amp; Identitas</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100"><div class="text-xs text-slate-400 font-semibold">Nama Madrasah</div><div id="info-nama" class="font-bold text-slate-800 mt-1"></div></div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100"><div class="text-xs text-slate-400 font-semibold">Telepon</div><div id="info-telp" class="font-bold text-slate-800 mt-1"></div></div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100"><div class="text-xs text-slate-400 font-semibold">Email</div><div id="info-email" class="font-bold text-slate-800 mt-1 break-all"></div></div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100"><div class="text-xs text-slate-400 font-semibold">Alamat</div><div id="info-alamat" class="font-bold text-slate-800 mt-1"></div></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-navy"><i class="fa-solid fa-location-dot text-amber-500 mr-1.5"></i>Lokasi &amp; Titik Koordinat</h3>
+                            <p id="profil-koordinat-text" class="text-xs text-slate-500 mt-0.5">Koordinat: -6.6204, 106.8452</p>
+                        </div>
+                        <a id="profil-maps-link" href="https://www.google.com/maps?q=-6.6204,106.8452" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-navy hover:bg-navy-light text-amber-400 text-xs font-bold transition shrink-0">
+                            <i class="fa-solid fa-diamond-turn-right"></i> Buka di Google Maps
+                        </a>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 h-64 sm:h-80 bg-slate-100">
+                        <iframe id="profil-maps-iframe" src="https://maps.google.com/maps?q=-6.6204,106.8452&z=15&output=embed"
+                                class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="text-base sm:text-lg font-extrabold text-navy flex items-center gap-2">
+                            <i class="fa-regular fa-calendar-days text-amber-500"></i> Kalender Akademik
+                        </h3>
+                        <div id="list-kalender" class="space-y-2.5"></div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="text-base sm:text-lg font-extrabold text-navy flex items-center gap-2">
+                            <i class="fa-solid fa-file-arrow-down text-amber-500"></i> Unduhan Dokumen Penting
+                        </h3>
+                        <div id="list-dokumen" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: DEWAN GURU -->
+        <section id="page-guru" class="page-section py-10 sm:py-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Tenaga Pendidik</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Dewan Guru &amp; Mata Pelajaran</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Klik salah satu kartu guru untuk memilih &amp; melihat animasi foto.</p>
+                </div>
+                <div id="grid-guru" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 4: FASILITAS -->
+        <section id="page-fasilitas" class="page-section py-10 sm:py-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Sarana &amp; Prasarana</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Fasilitas Madrasah</h2>
+                </div>
+                <div id="grid-fasilitas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 5: KEGIATAN -->
+        <section id="page-kegiatan" class="page-section py-10 sm:py-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Galeri &amp; Berita</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Dokumentasi Kegiatan</h2>
+                </div>
+                <div id="grid-kegiatan" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 6: EKSTRAKURIKULER -->
+        <section id="page-ekskul" class="page-section py-10 sm:py-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Bakat &amp; Minat</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Ekstrakurikuler</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Geser foto ke samping kiri/kanan pada setiap ekskul, lalu klik foto untuk melihat ukuran penuh.</p>
+                </div>
+                <div id="grid-ekskul" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 7: PPDB -->
+        <section id="page-ppdb" class="page-section py-10 sm:py-12">
+            <div class="max-w-2xl mx-auto px-4 sm:px-6">
+                <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="text-center">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Formulir Online</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Pendaftaran PPDB</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Data pendaftaran otomatis tersimpan ke database sekolah.</p>
+                    </div>
+                    <form id="form-ppdb" onsubmit="submitPendaftaran(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Calon Siswa</label>
+                            <input type="text" id="ppdb-nama" required placeholder="Contoh: Muhammad Rizky" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">NISN</label>
+                                <input type="text" id="ppdb-nisn" required placeholder="10 digit NISN" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Asal Sekolah (MTs/SMP)</label>
+                                <input type="text" id="ppdb-asal" required placeholder="Nama sekolah asal" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp Orang Tua / Siswa</label>
+                            <input type="tel" id="ppdb-wa" required placeholder="08xxxxxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap</label>
+                            <textarea id="ppdb-alamat" rows="2" required placeholder="Alamat domisili saat ini" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+                        </div>
+                        <button type="submit" id="btn-submit-ppdb" class="w-full py-3 rounded-xl bg-navy hover:bg-navy-light text-amber-400 font-extrabold text-sm shadow transition">
+                            <i class="fa-solid fa-paper-plane mr-2"></i>Kirim Formulir Pendaftaran
+                        </button>
+                    </form>
+
+                    <div id="ppdb-wa-confirm-box" class="hidden rounded-2xl border border-amber-300 bg-amber-50 p-4 sm:p-5 text-center space-y-3">
+                        <div class="w-11 h-11 rounded-full bg-amber-500 text-white flex items-center justify-center mx-auto text-xl shadow">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-navy text-sm sm:text-base">Pendaftaran Anda Sedang Diproses</h4>
+                            <p id="ppdb-wa-confirm-desc" class="text-xs text-slate-600 mt-1">Silakan klik tombol di bawah untuk mengonfirmasi pendaftaran Anda langsung ke WhatsApp Admin.</p>
+                        </div>
+                        <a id="ppdb-wa-confirm-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="handleConfirmWAClick()"
+                           class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Konfirmasi ke WA Admin
+                        </a>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-200 space-y-3">
+                        <h3 class="text-base sm:text-lg font-extrabold text-navy text-center">Cek Status Pendaftaran PPDB</h3>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="cek-nisn-input" placeholder="Masukkan NISN yang didaftarkan" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-amber-400">
+                            <button type="button" onclick="cekStatusPPDB()" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy font-bold text-sm transition shrink-0">
+                                <i class="fa-solid fa-magnifying-glass mr-1.5"></i>Cek Status
+                            </button>
+                        </div>
+                        <div id="cek-nisn-result" class="hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- POP-UP WHATSAPP FLEKSIBEL -->
+    <a id="floating-wa-btn"
+       href="https://wa.me/6285139451630?text=Assalamu%27alaikum%20Admin%20MA%20Assa%27adah%2C%20saya%20ingin%20bertanya%20informasi%20sekolah."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="fixed bottom-5 right-4 sm:right-6 z-40 inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-3 rounded-full shadow-2xl transition transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-sm font-bold">Chat Admin WA</span>
+    </a>
+
+    <!-- FOOTER 4 KOLOM RAPI -->
+    <footer class="bg-navy text-slate-200 pt-10 pb-6 mt-8 border-t border-amber-400/30 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+                <div class="lg:col-span-4 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <img id="footer-logo" src="https://drive.google.com/thumbnail?id=1ZNDhmSp_OfKL_YygvDOhOHKOJdP3PL0N&sz=w1000" onerror="this.src='https://placehold.co/100x100/fbbf24/064E3B?text=MA'" alt="Logo" class="w-10 h-10 rounded-xl bg-white p-1 object-contain">
+                        <div id="footer-nama" class="font-extrabold text-white text-base">MA Assa'adah</div>
+                    </div>
+                    <p id="footer-tagline" class="text-xs text-slate-200 leading-relaxed">Berakhlak Mulia, Unggul &amp; Berprestasi.</p>
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                        <a id="sosmed-ig" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-9 h-9 rounded-full bg-white/10 hover:bg-amber-400 hover:text-navy text-white items-center justify-center transition" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a id="sosmed-fb" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-9 h-9 rounded-full bg-white/10 hover:bg-amber-400 hover:text-navy text-white items-center justify-center transition" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a id="sosmed-yt" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-9 h-9 rounded-full bg-white/10 hover:bg-amber-400 hover:text-navy text-white items-center justify-center transition" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a id="sosmed-tt" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-9 h-9 rounded-full bg-white/10 hover:bg-amber-400 hover:text-navy text-white items-center justify-center transition" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 space-y-2.5">
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider">Tautan Cepat</h4>
+                    <ul class="space-y-1.5 text-xs">
+                        <li><button type="button" onclick="navigateTo('home')" class="hover:text-amber-300 transition">Beranda</button></li>
+                        <li><button type="button" onclick="navigateTo('profil')" class="hover:text-amber-300 transition">Profil &amp; Visi Misi</button></li>
+                        <li><button type="button" onclick="navigateTo('guru')" class="hover:text-amber-300 transition">Dewan Guru</button></li>
+                        <li><button type="button" onclick="navigateTo('fasilitas')" class="hover:text-amber-300 transition">Fasilitas Madrasah</button></li>
+                        <li><button type="button" onclick="navigateTo('kegiatan')" class="hover:text-amber-300 transition">Dokumentasi Kegiatan</button></li>
+                        <li><button type="button" onclick="navigateTo('ekskul')" class="hover:text-amber-300 transition">Ekstrakurikuler</button></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-3 space-y-2.5">
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider">Kontak Resmi</h4>
+                    <ul class="space-y-2 text-xs text-slate-200">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-amber-400 mt-0.5"></i><span id="footer-alamat">Bogor, Jawa Barat</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-amber-400"></i><span id="footer-telp">0851-3945-1630</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-amber-400"></i><span id="footer-email" class="break-all">info@maassaadah.sch.id</span></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-3 lg:text-right space-y-2.5">
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider">Jam Layanan</h4>
+                    <p class="text-xs text-slate-200 leading-relaxed">Senin – Jumat: 07.00 – 15.00 WIB<br>Sabtu: 07.30 – 12.00 WIB</p>
+                    <button type="button" onclick="navigateTo('ppdb')" class="mt-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy font-bold text-xs shadow transition">
+                        Daftar PPDB Online
+                    </button>
+                </div>
+            </div>
+            <div class="pt-5 text-center text-xs text-slate-300">&copy; 2026 Portal Resmi MA Assa'adah. Terhubung dengan Google Sheets.</div>
+        </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-5 z-[120] hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 text-sm font-semibold sm:max-w-xs text-center sm:text-left">
+        <span id="toast-msg">Berhasil!</span>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 items-center justify-center p-3 sm:p-4">
+        <button type="button" onclick="closeLightbox()" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" onclick="changeLightbox(-1)" class="absolute left-2 sm:left-6 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg sm:text-xl"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="max-w-4xl max-h-[85vh] flex flex-col items-center px-10 sm:px-14">
+            <img id="lightbox-img" src="" alt="Preview Foto" class="max-h-[72vh] w-auto rounded-2xl object-contain shadow-2xl border border-white/20">
+            <p id="lightbox-caption" class="text-white text-xs sm:text-sm font-semibold mt-3 text-center"></p>
+        </div>
+        <button type="button" onclick="changeLightbox(1)" class="absolute right-2 sm:right-6 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg sm:text-xl"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <!-- MODAL LOGIN ADMIN -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl space-y-5 relative">
+            <button type="button" onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <div class="text-center">
+                <div class="w-12 h-12 rounded-2xl bg-navy text-amber-400 flex items-center justify-center mx-auto text-xl mb-3"><i class="fa-solid fa-user-shield"></i></div>
+                <h3 class="text-xl font-extrabold text-navy">Portal Admin</h3>
+                <p class="text-xs text-slate-500 mt-1">Masuk untuk mengelola konten website</p>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">Username</label><input type="text" id="login-user" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-amber-400"></div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">Password</label><input type="password" id="login-pass" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-amber-400"></div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navy-light text-amber-400 font-bold text-sm transition">Masuk Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DASHBOARD ADMIN -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm overflow-y-auto p-2 sm:p-4 md:p-6">
+        <div class="bg-slate-50 rounded-2xl sm:rounded-3xl max-w-5xl mx-auto shadow-2xl overflow-hidden my-2 sm:my-4">
+            <div class="bg-navy text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <i class="fa-solid fa-gear text-amber-400 text-lg sm:text-xl shrink-0"></i>
+                    <div class="min-w-0">
+                        <h3 class="font-extrabold text-sm sm:text-lg truncate">Dashboard Admin MA Assa'adah</h3>
+                        <p id="sync-status" class="text-[10px] sm:text-[11px] text-amber-300 truncate">Tersambung ke Google Sheets</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAdminPortal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold shrink-0"><i class="fa-solid fa-right-from-bracket mr-1"></i>Tutup</button>
+            </div>
+
+            <div class="flex gap-2 overflow-x-auto px-4 sm:px-6 py-3 bg-white border-b border-slate-200 no-scrollbar">
+                <button type="button" onclick="switchAdminTab('profil')" data-tab="profil" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-navy text-amber-400 shrink-0">Profil &amp; Identitas</button>
+                <button type="button" onclick="switchAdminTab('guru')" data-tab="guru" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0">Dewan Guru</button>
+                <button type="button" onclick="switchAdminTab('fasilitas')" data-tab="fasilitas" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0">Fasilitas</button>
+                <button type="button" onclick="switchAdminTab('kegiatan')" data-tab="kegiatan" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0">Kegiatan</button>
+                <button type="button" onclick="switchAdminTab('ekskul')" data-tab="ekskul" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0">Ekstrakurikuler</button>
+                <button type="button" onclick="switchAdminTab('prestasi')" data-tab="prestasi" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0">Prestasi</button>
+                <button type="button" onclick="switchAdminTab('kalender')" data-tab="kalender" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0">Kalender</button>
+                <button type="button" onclick="switchAdminTab('dokumen')" data-tab="dokumen" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0">Dokumen</button>
+                <button type="button" onclick="switchAdminTab('ppdb')" data-tab="ppdb" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0">Pendaftar PPDB</button>
+            </div>
+
+            <div class="p-4 sm:p-6 space-y-6">
+                <div id="admin-tab-profil" class="admin-panel space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Nama Madrasah</label><input id="adm-nama" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Tagline</label><input id="adm-tagline" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1">URL Logo Sekolah</label><input id="adm-logo" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1">URL Foto Gedung / Slider Hero (1 baris per foto)</label><textarea id="adm-foto-sekolah" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Nama Kepala Madrasah</label><input id="adm-kepsek" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">URL Foto Kepala Madrasah</label><input id="adm-foto-kepsek" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1">Sambutan Kepala Madrasah</label><textarea id="adm-sambutan" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">No. WA Admin (awalan 62)</label><input id="adm-wa" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Pesan Otomatis WA</label><input id="adm-wa-pesan" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Telepon</label><input id="adm-telp" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Email</label><input id="adm-email" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Siswa</label><input id="adm-jumlah-siswa" type="number" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Guru</label><input id="adm-jumlah-guru" type="number" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Link Instagram</label><input id="adm-sosmed-ig" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Link Facebook</label><input id="adm-sosmed-fb" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Link YouTube</label><input id="adm-sosmed-yt" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Link TikTok</label><input id="adm-sosmed-tt" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1">Alamat</label><input id="adm-alamat" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1">Titik Koordinat Maps (Latitude, Longitude)</label><input id="adm-koordinat" type="text" placeholder="-6.6204, 106.8452" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1">Visi</label><textarea id="adm-visi" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+                        <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1">Misi (1 baris per poin)</label><textarea id="adm-misi" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+                        <div class="sm:col-span-2 pt-3 border-t border-slate-200 space-y-2">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-navy"><i class="fa-solid fa-bullhorn text-amber-500 mr-1.5"></i>Pengumuman / Running Text</h4>
+                            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                                <input id="adm-pengumuman-aktif" type="checkbox" class="rounded border-slate-300 text-emerald-600"> Tampilkan pita pengumuman berjalan
+                            </label>
+                            <input id="adm-pengumuman-teks" type="text" placeholder="Teks pengumuman..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="sm:col-span-2 pt-3 border-t border-slate-200 space-y-3">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-navy"><i class="fa-solid fa-film text-amber-500 mr-1.5"></i>Latar Belakang Beranda (Animasi)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Mode Latar Belakang</label>
+                                    <select id="adm-hero-bg-mode" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="none">Tidak Ditampilkan (Warna Solid)</option>
+                                        <option value="anim_aura">1. Animasi Cahaya Aura Mengikuti Tema</option>
+                                        <option value="anim_particles">2. Animasi Partikel Bintang Mengikuti Tema</option>
+                                        <option value="anim_wave">3. Animasi Gelombang Cahaya (Wave)</option>
+                                        <option value="anim_geo">4. Animasi Geometris Berputar</option>
+                                        <option value="anim_aurora">5. Animasi Grid Aurora &amp; Cahaya</option>
+                                        <option value="custom_image">6. Gambar / GIF Kustom (URL Drive / GitHub / Lainnya)</option>
+                                        <option value="custom_video">7. Video Kustom .mp4 / .webm (URL GitHub / Drive / Lainnya)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">URL Latar Belakang Kustom (Jika pilih 6 atau 7)</label>
+                                    <input id="adm-hero-bg-url" type="text" placeholder="https://github.com/.../bg.mp4 atau link Drive / GIF" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-2 pt-3 border-t border-slate-200 space-y-3">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-navy"><i class="fa-solid fa-palette text-amber-500 mr-1.5"></i>Kombinasi Warna &amp; Tema (Terang &amp; Gelap)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tema Mode Terang (8 Pilihan)</label>
+                                    <select id="adm-theme-light" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="light-emerald">1. Emerald Tua, Emas &amp; Mint (Default)</option>
+                                        <option value="light-navy">2. Biru Navy, Emas &amp; Biru Muda</option>
+                                        <option value="light-maroon">3. Merah Marun, Emas &amp; Rose</option>
+                                        <option value="light-purple">4. Ungu Royal, Emas &amp; Lavender</option>
+                                        <option value="light-teal">5. Hijau Teal, Oranye &amp; Toska</option>
+                                        <option value="light-olive">6. Olive Madrasah &amp; Champagne</option>
+                                        <option value="light-sapphire">7. Sapphire Langit &amp; Perunggu</option>
+                                        <option value="light-espresso">8. Espresso Hangat &amp; Emas</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tema Mode Gelap (8 Pilihan)</label>
+                                    <select id="adm-theme-dark" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="dark-blue-gold">1. Biru Malam, Gold &amp; Navy</option>
+                                        <option value="dark-emerald-gold">2. Emerald Gelap, Gold &amp; Mint</option>
+                                        <option value="dark-cyber-purple">3. Ungu Neon, Cyan &amp; Indigo</option>
+                                        <option value="dark-obsidian">4. Hitam Obsidian, Gold &amp; Abu</option>
+                                        <option value="dark-horror">5. Horor (Hitam &amp; Merah Darah)</option>
+                                        <option value="dark-indigo-rose">6. Midnight Indigo &amp; Rose Gold</option>
+                                        <option value="dark-forest-amber">7. Deep Forest &amp; Amber</option>
+                                        <option value="dark-charcoal-bronze">8. Charcoal Bronze &amp; Ivory</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Animasi Melintas Tema Horor</label>
+                                    <select id="adm-horror-entity" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="bat">1. Kelelawar Terbang</option>
+                                        <option value="pocong">2. Pocong Melompat (Siluet)</option>
+                                        <option value="ghost">3. Hantu Melayang</option>
+                                        <option value="skull">4. Tengkorak / Labu Horor</option>
+                                        <option value="custom">5. Gambar Kustom (URL / GIF / Drive)</option>
+                                        <option value="none">Nonaktifkan Animasi Melintas</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">URL Gambar Animasi Kustom (Tema Horor)</label>
+                                    <input id="adm-horror-custom-url" type="text" placeholder="https://.../pocong.gif atau link Drive" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Suara Horor (Khusus Mode Gelap Tema Horor)</label>
+                                    <select id="adm-horror-sound" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="wind">1. Angin Malam &amp; Drone Mencekam (Default)</option>
+                                        <option value="bell">2. Dentang Lonceng Horor</option>
+                                        <option value="whisper">3. Gema Mistis &amp; Bisikan Halus</option>
+                                        <option value="custom">4. Audio Kustom (URL GitHub / Drive / .mp3)</option>
+                                        <option value="none">Nonaktifkan Suara Horor</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">URL Audio Horor Kustom (GitHub / Drive / .mp3)</label>
+                                    <input id="adm-horror-sound-url" type="text" placeholder="https://github.com/user/repo/blob/main/horor.mp3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-2 pt-3 border-t border-slate-200 space-y-2">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-navy"><i class="fa-solid fa-lock text-amber-500 mr-1.5"></i>Keamanan Akun Admin</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1">Username Admin Baru</label><input id="adm-new-user" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                                <div><label class="block text-xs font-bold text-slate-700 mb-1">Password Baru (kosongkan jika tidak diubah)</label><input id="adm-new-pass" type="password" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="saveProfilAdmin()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-amber-400 font-bold text-sm shadow"><i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Perubahan Profil</button>
+                </div>
+
+                <div id="admin-tab-guru" class="admin-panel hidden space-y-5">
+                    <form onsubmit="addGuru(event)" class="bg-white p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input id="new-guru-nama" required placeholder="Nama Guru & Gelar" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-guru-mapel" required placeholder="Mata Pelajaran" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-guru-img" required placeholder="URL Foto (bisa link Drive)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <button type="submit" class="sm:col-span-3 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy font-bold text-sm">+ Tambah Guru</button>
+                    </form>
+                    <div id="admin-guru-list" class="space-y-2"></div>
+                </div>
+
+                <div id="admin-tab-fasilitas" class="admin-panel hidden space-y-5">
+                    <form onsubmit="addFasilitas(event)" class="bg-white p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input id="new-fas-nama" required placeholder="Nama Fasilitas" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-fas-img" required placeholder="URL Foto (bisa link Drive)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-fas-desc" required placeholder="Deskripsi singkat" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <button type="submit" class="sm:col-span-3 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy font-bold text-sm">+ Tambah Fasilitas</button>
+                    </form>
+                    <div id="admin-fasilitas-list" class="space-y-2"></div>
+                </div>
+
+                <div id="admin-tab-kegiatan" class="admin-panel hidden space-y-5">
+                    <form onsubmit="addKegiatan(event)" class="bg-white p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input id="new-keg-judul" required placeholder="Judul Kegiatan" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-keg-tgl" required placeholder="Tanggal (mis. 12 Jan 2026)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-keg-img" required placeholder="URL Foto (bisa link Drive)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-keg-desc" required placeholder="Deskripsi singkat" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy font-bold text-sm">+ Tambah Kegiatan</button>
+                    </form>
+                    <div id="admin-kegiatan-list" class="space-y-2"></div>
+                </div>
+
+                <div id="admin-tab-ekskul" class="admin-panel hidden space-y-5">
+                    <form onsubmit="addEkskul(event)" class="bg-white p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input id="new-eks-nama" required placeholder="Nama Ekstrakurikuler" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-eks-jadwal" required placeholder="Jadwal (mis. Sabtu, 08.00)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-eks-desc" required placeholder="Deskripsi singkat" class="px-3 py-2 rounded-xl border border-slate-300 text-sm sm:col-span-2">
+                        <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy font-bold text-sm">+ Tambah Ekstrakurikuler</button>
+                    </form>
+                    <div id="admin-ekskul-list" class="space-y-3"></div>
+                </div>
+
+                <div id="admin-tab-prestasi" class="admin-panel hidden space-y-5">
+                    <form onsubmit="addPrestasi(event)" class="bg-white p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input id="new-pres-judul" required placeholder="Nama Prestasi" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-pres-siswa" required placeholder="Nama Siswa / Tim" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-pres-tahun" required placeholder="Tingkat & Tahun" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <button type="submit" class="sm:col-span-3 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy font-bold text-sm">+ Tambah Prestasi</button>
+                    </form>
+                    <div id="admin-prestasi-list" class="space-y-2"></div>
+                </div>
+
+                <div id="admin-tab-kalender" class="admin-panel hidden space-y-5">
+                    <form onsubmit="addKalender(event)" class="bg-white p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input id="new-kal-tgl" required placeholder="Tanggal / Periode" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-kal-agenda" required placeholder="Nama Agenda" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy font-bold text-sm">+ Tambah Agenda Kalender</button>
+                    </form>
+                    <div id="admin-kalender-list" class="space-y-2"></div>
+                </div>
+
+                <div id="admin-tab-dokumen" class="admin-panel hidden space-y-5">
+                    <form onsubmit="addDokumen(event)" class="bg-white p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input id="new-dok-nama" required placeholder="Nama Dokumen" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <input id="new-dok-url" required placeholder="Link PDF / Google Drive" class="px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy font-bold text-sm">+ Tambah Dokumen Unduhan</button>
+                    </form>
+                    <div id="admin-dokumen-list" class="space-y-2"></div>
+                </div>
+
+                <div id="admin-tab-ppdb" class="admin-panel hidden space-y-3">
+                    <div class="flex justify-end">
+                        <button type="button" onclick="exportPPDBtoCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-excel"></i> Export Data PPDB ke Excel (CSV)
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200">
+                        <table class="w-full min-w-[600px] text-sm text-left">
+                            <thead class="bg-slate-100 text-slate-600 text-xs uppercase">
+                                <tr><th class="p-3">Nama</th><th class="p-3">NISN</th><th class="p-3">Asal Sekolah</th><th class="p-3">No. WA</th><th class="p-3">Status</th><th class="p-3">Aksi</th></tr>
+                            </thead>
+                            <tbody id="admin-ppdb-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbxmW3dE2JJ32iz9iJwhGSmzLVh3iur5xBq_9u-bsV2rUAPw-3ll3qCMG8Wzrqeia5F-fA/exec";
+        const STORAGE_KEY = "ma_assaadah_state_v2";
+        const DEFAULT_LOGO = "https://drive.google.com/thumbnail?id=1ZNDhmSp_OfKL_YygvDOhOHKOJdP3PL0N&sz=w1000";
+        const VALID_PAGES = ['home', 'profil', 'guru', 'fasilitas', 'kegiatan', 'ekskul', 'ppdb'];
+
+        let appState = {
+            adminAuth: { user: 'maassadah', pass: 'assaadah123' },
+            profil: {
+                nama: "MA Assa'adah",
+                tagline: "Berakhlak Mulia, Unggul & Berprestasi",
+                logo: DEFAULT_LOGO,
+                fotoSekolah: "https://placehold.co/800x450/064E3B/fbbf24?text=Gedung+Utama+MA+Assa'adah",
+                fotoSekolahList: [
+                    "https://placehold.co/800x450/064E3B/fbbf24?text=Gedung+Utama+MA+Assa'adah",
+                    "https://placehold.co/800x450/047857/fbbf24?text=Halaman+Sekolah+MA+Assa'adah"
+                ],
+                kepsek: "H. Ahmad Fauzi, S.Pd.I",
+                fotoKepsek: "https://placehold.co/400x400/064E3B/fbbf24?text=Kepala+Madrasah",
+                sambutan: "Assalamu'alaikum Warahmatullahi Wabarakatuh.\nSelamat datang di portal resmi MA Assa'adah. Kami berkomitmen mencetak generasi Islami yang cerdas, berakhlak mulia, dan siap berprestasi.",
+                waAdmin: "6285139451630",
+                waPesan: "Assalamu'alaikum Admin MA Assa'adah, saya ingin bertanya informasi sekolah.",
+                telp: "0851-3945-1630",
+                email: "info@maassaadah.sch.id",
+                alamat: "Bogor, Jawa Barat",
+                koordinat: "-6.6204, 106.8452",
+                pengumumanAktif: true,
+                pengumumanTeks: "Selamat datang di Portal Resmi MA Assa'adah! Pendaftaran PPDB Tahun Ajaran Baru telah dibuka.",
+                heroBgMode: "anim_aura",
+                heroBgUrl: "",
+                themeLight: "light-emerald",
+                themeDark: "dark-blue-gold",
+                horrorEntity: "bat",
+                horrorCustomUrl: "",
+                horrorSound: "wind",
+                horrorSoundUrl: "",
+                jumlahSiswa: 320,
+                jumlahGuru: 24,
+                sosmedIg: "https://instagram.com/",
+                sosmedFb: "https://facebook.com/",
+                sosmedYt: "https://youtube.com/",
+                sosmedTt: "https://tiktok.com/",
+                visi: "Terwujudnya madrasah yang unggul dalam prestasi, berakhlak mulia, berwawasan IPTEK, dan berlandaskan IMTAQ.",
+                misi: [
+                    "Menyelenggarakan pembelajaran aktif, kreatif, dan menyenangkan.",
+                    "Menumbuhkan pembiasaan ibadah dan akhlakul karimah dalam kehidupan sehari-hari.",
+                    "Mengembangkan potensi bakat dan minat siswa melalui ekstrakurikuler.",
+                    "Meningkatkan kompetensi pendidik dan tenaga kependidikan."
+                ]
+            },
+            guru: [
+                { nama: "H. Ahmad Fauzi, S.Pd.I", mapel: "Al-Qur'an Hadits", img: "https://placehold.co/400x400/064E3B/fbbf24?text=Guru+1" },
+                { nama: "Siti Aminah, S.Pd", mapel: "Matematika", img: "https://placehold.co/400x400/047857/fbbf24?text=Guru+2" },
+                { nama: "Muhammad Yusuf, M.Pd", mapel: "Bahasa Inggris", img: "https://placehold.co/400x400/064E3B/fbbf24?text=Guru+3" }
+            ],
+            fasilitas: [
+                { nama: "Laboratorium Komputer", desc: "Ruang praktik komputer modern dengan koneksi internet.", img: "https://placehold.co/600x400/047857/fbbf24?text=Lab+Komputer" },
+                { nama: "Perpustakaan", desc: "Koleksi buku pelajaran, referensi Islami, dan ruang baca nyaman.", img: "https://placehold.co/600x400/064E3B/fbbf24?text=Perpustakaan" },
+                { nama: "Masjid Madrasah", desc: "Sarana ibadah dan pembinaan keagamaan siswa.", img: "https://placehold.co/600x400/047857/fbbf24?text=Masjid+Madrasah" }
+            ],
+            kegiatan: [
+                { judul: "Masa Ta'aruf Siswa Madrasah", tanggal: "15 Jul 2026", desc: "Pengenalan lingkungan sekolah bagi siswa baru.", img: "https://placehold.co/600x400/064E3B/fbbf24?text=MATSAMA" },
+                { judul: "Peringatan Hari Besar Islam", tanggal: "10 Agu 2026", desc: "Pengajian dan lomba Islami antar kelas.", img: "https://placehold.co/600x400/047857/fbbf24?text=PHBI" }
+            ],
+            ekskul: [
+                { nama: "Pramuka", jadwal: "Sabtu, 08.00 WIB", desc: "Membentuk karakter disiplin, mandiri, dan kepemimpinan.", fotos: ["https://placehold.co/500x320/047857/fbbf24?text=Pramuka+1", "https://placehold.co/500x320/064E3B/fbbf24?text=Pramuka+2"] },
+                { nama: "Paskibra", jadwal: "Minggu, 08.00 WIB", desc: "Latihan baris-berbaris dan pembinaan nasionalisme.", fotos: ["https://placehold.co/500x320/064E3B/fbbf24?text=Paskibra+1"] },
+                { nama: "Hadroh / Marawis", jadwal: "Jumat, 14.00 WIB", desc: "Seni musik Islami dan shalawat.", fotos: ["https://placehold.co/500x320/047857/fbbf24?text=Hadroh+1"] },
+                { nama: "Futsal", jadwal: "Selasa, 15.30 WIB", desc: "Pengembangan bakat olahraga dan sportivitas.", fotos: ["https://placehold.co/500x320/064E3B/fbbf24?text=Futsal+1"] }
+            ],
+            prestasi: [
+                { judul: "Juara 1 KSM Matematika", siswa: "Ahmad Fauzan", tahun: "Tingkat Kabupaten 2026" },
+                { judul: "Juara 2 Futsal Antar Madrasah", siswa: "Tim Futsal MA Assa'adah", tahun: "Tingkat Kota 2025" },
+                { judul: "Juara 1 Lomba Hadroh", siswa: "Grup Hadroh Assa'adah", tahun: "Tingkat Provinsi 2025" }
+            ],
+            kalender: [
+                { tanggal: "13–15 Jul 2026", agenda: "Masa Ta'aruf Siswa Madrasah (MATSAMA)" },
+                { tanggal: "21–26 Sep 2026", agenda: "Penilaian Tengah Semester (PTS) Ganjil" },
+                { tanggal: "07–12 Des 2026", agenda: "Penilaian Akhir Semester (PAS) Ganjil" }
+            ],
+            dokumen: [
+                { nama: "Brosur PPDB MA Assa'adah 2026", url: "https://drive.google.com/" },
+                { nama: "Tata Tertib & Peraturan Siswa", url: "https://drive.google.com/" }
+            ],
+            pendaftar: []
+        };
+
+        let lightboxEkskulIdx = 0;
+        let lightboxFotoIdx = 0;
+        let heroSlideIdx = 0;
+        let heroSlides = [];
+        let heroSliderTimer = null;
+
+        function escapeHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeUrl(url, fallback = '#') {
+            if (!url || !String(url).trim()) return fallback;
+            const trimmed = String(url).trim();
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            return 'https://' + trimmed;
+        }
+
+        function hidePreloader() {
+            const p = document.getElementById('intro-preloader');
+            if (p && !p.classList.contains('hide')) {
+                p.classList.add('hide');
+                setTimeout(() => { try { p.style.display = 'none'; } catch (e) {} }, 600);
+            }
+        }
+
+        function runIntroPreloader() {
+            const p = document.getElementById('intro-preloader');
+            const bar = document.getElementById('intro-progress-bar');
+            if (p) {
+                p.style.display = 'flex';
+                p.classList.remove('hide');
+            }
+            if (!bar) { setTimeout(hidePreloader, 2000); return; }
+            let progress = 0;
+            bar.style.width = '0%';
+            const iv = setInterval(() => {
+                progress += 2;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(iv);
+                    bar.style.width = '100%';
+                    setTimeout(hidePreloader, 200);
+                } else {
+                    bar.style.width = progress + '%';
+                }
+            }, 40);
+        }
+
+        function normalizeImageUrl(url, fallback) {
+            if (!url || !String(url).trim()) return fallback;
+            const trimmed = String(url).trim();
+            const ghMatch = trimmed.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/(.+)$/i);
+            if (ghMatch) return `https://raw.githubusercontent.com/${ghMatch[1]}/${ghMatch[2]}/${ghMatch[3]}`;
+            const match = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (trimmed.includes('drive.google.com') && match && match[1]) {
+                return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+            }
+            return trimmed;
+        }
+
+        function normalizeAudioUrl(url) {
+            if (!url || !String(url).trim()) return '';
+            const trimmed = String(url).trim();
+            const ghMatch = trimmed.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/(.+)$/i);
+            if (ghMatch) return `https://raw.githubusercontent.com/${ghMatch[1]}/${ghMatch[2]}/${ghMatch[3]}`;
+            const match = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (trimmed.includes('drive.google.com') && match && match[1]) {
+                return `https://drive.google.com/uc?export=download&id=${match[1]}`;
+            }
+            return trimmed;
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            const m = document.getElementById('toast-msg');
+            if (!t || !m) return;
+            m.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+        }
+
+        function getHeroSlides() {
+            const p = appState.profil;
+            const list = Array.isArray(p.fotoSekolahList) && p.fotoSekolahList.length ? p.fotoSekolahList : (p.fotoSekolah ? [p.fotoSekolah] : []);
+            const norm = list.map(u => normalizeImageUrl(u, '')).filter(Boolean);
+            return norm.length ? norm : ["https://placehold.co/800x450/064E3B/fbbf24?text=Gedung+MA+Assa'adah"];
+        }
+
+        function renderHeroDots() {
+            const dots = document.getElementById('hero-slider-dots');
+            if (!dots) return;
+            dots.innerHTML = heroSlides.length > 1
+                ? heroSlides.map((_, i) => `<button type="button" onclick="goToHeroSlide(${i})" aria-label="Slide ${i + 1}" class="w-2.5 h-2.5 rounded-full transition ${i === heroSlideIdx ? 'bg-amber-400 scale-110' : 'bg-white/60 hover:bg-white'}"></button>`).join('')
+                : '';
+        }
+
+        function renderHeroSlider() {
+            heroSlides = getHeroSlides();
+            if (heroSlideIdx >= heroSlides.length) heroSlideIdx = 0;
+            const img = document.getElementById('home-foto-sekolah');
+            if (img) img.src = heroSlides[heroSlideIdx];
+            renderHeroDots();
+            if (heroSliderTimer) clearInterval(heroSliderTimer);
+            if (heroSlides.length > 1) heroSliderTimer = setInterval(() => changeHeroSlide(1), 4000);
+        }
+
+        function changeHeroSlide(dir) {
+            if (!heroSlides.length) return;
+            heroSlideIdx = (heroSlideIdx + dir + heroSlides.length) % heroSlides.length;
+            const img = document.getElementById('home-foto-sekolah');
+            if (img) {
+                img.style.opacity = '0.35';
+                setTimeout(() => { img.src = heroSlides[heroSlideIdx]; img.style.opacity = '1'; }, 180);
+            }
+            renderHeroDots();
+        }
+        function goToHeroSlide(idx) { heroSlideIdx = idx; changeHeroSlide(0); }
+
+        function selectGuruCard(el) {
+            const was = el.classList.contains('guru-card-selected');
+            document.querySelectorAll('.guru-card').forEach(c => c.classList.remove('guru-card-selected'));
+            if (!was) el.classList.add('guru-card-selected');
+        }
+
+        function navigateTo(pageId, pushHistory = true) {
+            const safePage = VALID_PAGES.includes(pageId) ? pageId : 'home';
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('page-' + safePage) || document.getElementById('page-home');
+            if (target) target.classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.toggle('bg-white/15', b.dataset.nav === safePage);
+                b.classList.toggle('text-amber-300', b.dataset.nav === safePage);
+            });
+            if (pushHistory && location.hash !== '#' + safePage) {
+                try { history.pushState({ pageId: safePage }, '', '#' + safePage); } catch (e) {}
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleBrowserBack() {
+            hidePreloader();
+            const lb = document.getElementById('lightbox-modal');
+            if (lb && !lb.classList.contains('hidden')) { closeLightbox(); return; }
+            const lm = document.getElementById('login-modal');
+            if (lm && !lm.classList.contains('hidden')) { closeLoginModal(); return; }
+            const am = document.getElementById('admin-modal');
+            if (am && !am.classList.contains('hidden')) { closeAdminPortal(); return; }
+            const page = (location.hash || '#home').replace('#', '');
+            navigateTo(VALID_PAGES.includes(page) ? page : 'home', false);
+        }
+        window.addEventListener('popstate', handleBrowserBack);
+        window.addEventListener('hashchange', handleBrowserBack);
+        window.addEventListener('pageshow', (e) => { if (e.persisted) handleBrowserBack(); });
+
+        function toggleMobileMenu() {
+            const m = document.getElementById('mobile-menu');
+            if (m) m.classList.toggle('hidden');
+        }
+
+        function renderAll() {
+            const p = appState.profil || {};
+            const logoUrl = normalizeImageUrl(p.logo, DEFAULT_LOGO);
+            document.title = p.nama || "MA Assa'adah";
+            const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v || ''; };
+            const setSrc = (id, v) => { const e = document.getElementById(id); if (e) e.src = v; };
+
+            const fav = document.getElementById('favicon'); if (fav) fav.href = logoUrl;
+            setTxt('intro-title', p.nama || "MA Assa'adah");
+            setTxt('intro-subtitle', p.tagline || "Berakhlak Mulia, Unggul & Berprestasi");
+            setSrc('intro-logo-img', logoUrl);
+            setTxt('nav-nama-sekolah', p.nama);
+            setTxt('nav-tagline', p.tagline);
+            setSrc('nav-logo', logoUrl);
+            setTxt('footer-nama', p.nama);
+            setSrc('footer-logo', logoUrl);
+            setTxt('footer-tagline', p.tagline);
+            setTxt('footer-alamat', p.alamat);
+            setTxt('footer-telp', p.telp);
+            setTxt('footer-email', p.email);
+
+            const annBar = document.getElementById('announcement-bar');
+            const annText = document.getElementById('announcement-text');
+            if (annBar && annText) {
+                if (p.pengumumanAktif && p.pengumumanTeks && String(p.pengumumanTeks).trim()) {
+                    annText.textContent = p.pengumumanTeks;
+                    annBar.classList.remove('hidden');
+                } else {
+                    annBar.classList.add('hidden');
+                }
+            }
+
+            renderHeroSlider();
+            renderHeroBackground();
+            applyThemeUI(document.body.classList.contains('dark-mode'));
+            setSrc('home-foto-kepsek', normalizeImageUrl(p.fotoKepsek, "https://placehold.co/400x400/064E3B/fbbf24?text=Kepala+Madrasah"));
+            setTxt('home-nama-kepsek', p.kepsek);
+            setTxt('home-sambutan', p.sambutan);
+            setTxt('stat-siswa', p.jumlahSiswa || 0);
+            setTxt('stat-guru', p.jumlahGuru || (appState.guru || []).length);
+            setTxt('stat-ekskul', (appState.ekskul || []).length);
+            setTxt('stat-fasilitas', (appState.fasilitas || []).length);
+
+            const setSosmed = (id, url) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (url && String(url).trim()) { el.href = safeUrl(url); el.classList.remove('hidden'); el.classList.add('flex'); }
+                else { el.classList.add('hidden'); el.classList.remove('flex'); }
+            };
+            setSosmed('sosmed-ig', p.sosmedIg);
+            setSosmed('sosmed-fb', p.sosmedFb);
+            setSosmed('sosmed-yt', p.sosmedYt);
+            setSosmed('sosmed-tt', p.sosmedTt);
+
+            setTxt('profil-visi', p.visi);
+            const misiEl = document.getElementById('profil-misi');
+            if (misiEl) misiEl.innerHTML = (p.misi || []).map(m => `<li>${escapeHtml(m)}</li>`).join('');
+            setTxt('info-nama', p.nama);
+            setTxt('info-telp', p.telp);
+            setTxt('info-email', p.email);
+            setTxt('info-alamat', p.alamat);
+
+            const ko = (p.koordinat || p.alamat || 'Bogor, Jawa Barat').trim();
+            setTxt('profil-koordinat-text', 'Koordinat: ' + ko);
+            const mLink = document.getElementById('profil-maps-link');
+            if (mLink) mLink.href = 'https://www.google.com/maps?q=' + encodeURIComponent(ko);
+            const mFrame = document.getElementById('profil-maps-iframe');
+            if (mFrame) mFrame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(ko) + '&z=15&output=embed';
+
+            const waNum = String(p.waAdmin || '6285139451630').replace(/[^0-9]/g, '');
+            const waMsg = encodeURIComponent(p.waPesan || "Assalamu'alaikum Admin MA Assa'adah, saya ingin bertanya informasi sekolah.");
+            const waBtn = document.getElementById('floating-wa-btn');
+            if (waBtn) waBtn.href = `https://wa.me/${waNum}?text=${waMsg}`;
+
+            const gGuru = document.getElementById('grid-guru');
+            if (gGuru) gGuru.innerHTML = (appState.guru || []).map(g => `
+                <div onclick="selectGuruCard(this)" class="guru-card bg-white rounded-2xl overflow-hidden border-2 border-slate-200 shadow-sm text-center p-5 flex flex-col items-center">
+                    <img src="${escapeHtml(normalizeImageUrl(g.img, 'https://placehold.co/400x400/064E3B/fbbf24?text=Guru'))}" onerror="this.src='https://placehold.co/400x400/064E3B/fbbf24?text=Guru'" alt="${escapeHtml(g.nama)}" class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl object-cover shadow border-4 border-amber-400/50 mb-4">
+                    <h3 class="font-bold text-base sm:text-lg text-navy">${escapeHtml(g.nama)}</h3>
+                    <span class="mt-1.5 inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">${escapeHtml(g.mapel)}</span>
+                </div>`).join('') || '<p class="text-center text-slate-400 text-sm col-span-full">Belum ada data guru.</p>';
+
+            const gFas = document.getElementById('grid-fasilitas');
+            if (gFas) gFas.innerHTML = (appState.fasilitas || []).map(f => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <img src="${escapeHtml(normalizeImageUrl(f.img, 'https://placehold.co/600x400/047857/fbbf24?text=Fasilitas'))}" onerror="this.src='https://placehold.co/600x400/047857/fbbf24?text=Fasilitas'" alt="${escapeHtml(f.nama)}" class="w-full h-44 sm:h-48 object-cover">
+                    <div class="p-4 sm:p-5"><h3 class="font-bold text-base sm:text-lg text-navy">${escapeHtml(f.nama)}</h3><p class="text-xs sm:text-sm text-slate-500 mt-1">${escapeHtml(f.desc)}</p></div>
+                </div>`).join('') || '<p class="text-center text-slate-400 text-sm col-span-full">Belum ada data fasilitas.</p>';
+
+            const gKeg = document.getElementById('grid-kegiatan');
+            if (gKeg) gKeg.innerHTML = (appState.kegiatan || []).map(k => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <img src="${escapeHtml(normalizeImageUrl(k.img, 'https://placehold.co/600x400/064E3B/fbbf24?text=Kegiatan'))}" onerror="this.src='https://placehold.co/600x400/064E3B/fbbf24?text=Kegiatan'" alt="${escapeHtml(k.judul)}" class="w-full h-44 sm:h-48 object-cover">
+                    <div class="p-4 sm:p-5">
+                        <span class="text-xs font-semibold text-amber-600"><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(k.tanggal)}</span>
+                        <h3 class="font-bold text-base sm:text-lg text-navy mt-1">${escapeHtml(k.judul)}</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${escapeHtml(k.desc)}</p>
+                    </div>
+                </div>`).join('') || '<p class="text-center text-slate-400 text-sm col-span-full">Belum ada dokumentasi kegiatan.</p>';
+
+            const gEks = document.getElementById('grid-ekskul');
+            if (gEks) gEks.innerHTML = (appState.ekskul || []).map((e, eIdx) => {
+                const rawFotos = (e.fotos && e.fotos.length) ? e.fotos : ["https://placehold.co/500x320/047857/fbbf24?text=" + encodeURIComponent(e.nama || 'Ekskul')];
+                const imgsHtml = rawFotos.map((url, fIdx) => `
+                    <img src="${escapeHtml(normalizeImageUrl(url, 'https://placehold.co/500x320/047857/fbbf24?text=Foto+Ekskul'))}"
+                         onerror="this.src='https://placehold.co/500x320/047857/fbbf24?text=Foto+Ekskul'"
+                         onclick="openLightbox(${eIdx}, ${fIdx})"
+                         alt="${escapeHtml(e.nama)}"
+                         class="h-44 sm:h-48 w-[82%] sm:w-64 md:w-72 object-cover rounded-xl shrink-0 cursor-pointer hover:opacity-90 transition border border-slate-200 snap-center">
+                `).join('');
+                return `
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-lg sm:text-xl text-navy">${escapeHtml(e.nama)}</h3>
+                                <p class="text-xs font-semibold text-amber-600 mt-0.5"><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(e.jadwal || 'Jadwal menyusul')}</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold shrink-0">${rawFotos.length} foto</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(e.desc || '')}</p>
+                        <div class="flex gap-3 overflow-x-auto pb-2 snap-x no-scrollbar">${imgsHtml}</div>
+                    </div>`;
+            }).join('') || '<p class="text-center text-slate-400 text-sm col-span-full">Belum ada data ekstrakurikuler.</p>';
+
+            const gPres = document.getElementById('grid-prestasi');
+            if (gPres) gPres.innerHTML = (appState.prestasi || []).map(pr => `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-start gap-3.5 hover:shadow-md transition">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="min-w-0">
+                        <h3 class="font-bold text-sm sm:text-base text-navy">${escapeHtml(pr.judul)}</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(pr.siswa)}</p>
+                        <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">${escapeHtml(pr.tahun)}</span>
+                    </div>
+                </div>`).join('') || '<p class="text-center text-slate-400 text-sm col-span-full">Belum ada data prestasi.</p>';
+
+            const lKal = document.getElementById('list-kalender');
+            if (lKal) lKal.innerHTML = (appState.kalender || []).map(k => `
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                    <span class="px-2.5 py-1 rounded-lg bg-navy text-amber-300 text-[11px] font-bold shrink-0">${escapeHtml(k.tanggal)}</span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-700">${escapeHtml(k.agenda)}</span>
+                </div>`).join('') || '<p class="text-slate-400 text-xs">Belum ada agenda kalender.</p>';
+
+            const lDok = document.getElementById('list-dokumen');
+            if (lDok) lDok.innerHTML = (appState.dokumen || []).map(d => `
+                <a href="${escapeHtml(safeUrl(d.url))}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 transition">
+                    <span class="text-xs sm:text-sm font-semibold text-navy truncate"><i class="fa-solid fa-file-pdf text-red-500 mr-2"></i>${escapeHtml(d.nama)}</span>
+                    <span class="px-3 py-1 rounded-lg bg-amber-400 text-navy text-[11px] font-bold shrink-0">Unduh</span>
+                </a>`).join('') || '<p class="text-slate-400 text-xs">Belum ada dokumen unduhan.</p>';
+        }
+
+        function renderHeroBackground() {
+            const layer = document.getElementById('hero-bg-layer');
+            if (!layer) return;
+            const p = appState.profil || {};
+            const mode = p.heroBgMode || 'none';
+            const rawUrl = (p.heroBgUrl || '').trim();
+            if (mode === 'none') { layer.innerHTML = ''; return; }
+            if (mode === 'custom_image' && rawUrl) {
+                const imgSrc = normalizeImageUrl(rawUrl, '');
+                layer.innerHTML = `<img src="${escapeHtml(imgSrc)}" alt="Latar Belakang Beranda" class="absolute inset-0 w-full h-full object-cover opacity-55">`;
+                return;
+            }
+            if (mode === 'custom_video' && rawUrl) {
+                const vidSrc = normalizeAudioUrl(rawUrl);
+                layer.innerHTML = `<video src="${escapeHtml(vidSrc)}" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-55"></video>`;
+                return;
+            }
+            if (mode === 'anim_aura') {
+                layer.innerHTML = `
+                    <div class="hero-aura-1 absolute -top-20 -left-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-45" style="background: var(--primary-light);"></div>
+                    <div class="hero-aura-2 absolute -bottom-24 right-0 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full blur-3xl opacity-35" style="background: var(--accent);"></div>
+                    <div class="hero-aura-1 absolute top-1/3 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full blur-3xl opacity-30" style="background: var(--accent-soft);"></div>`;
+                return;
+            }
+            if (mode === 'anim_particles') {
+                const dots = Array.from({ length: 20 }).map((_, i) => {
+                    const left = (i * 5.2) % 100;
+                    const size = 3 + (i % 4) * 1.5;
+                    const delay = (i * 0.4).toFixed(2);
+                    const dur = 5 + (i % 5);
+                    return `<span class="hero-particle" style="left:${left}%; bottom:-12px; width:${size}px; height:${size}px; animation-delay:${delay}s; animation-duration:${dur}s;"></span>`;
+                }).join('');
+                layer.innerHTML = `<div class="hero-aura-1 absolute -top-24 left-1/4 w-80 h-80 rounded-full blur-3xl opacity-30" style="background: var(--accent);"></div>${dots}`;
+                return;
+            }
+            if (mode === 'anim_wave') {
+                layer.innerHTML = `
+                    <div class="hero-aura-2 absolute -top-16 right-10 w-72 h-72 rounded-full blur-3xl opacity-30" style="background: var(--accent);"></div>
+                    <svg class="hero-wave-track absolute bottom-0 left-0 w-[200%] h-32 sm:h-40 opacity-30" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                        <path style="fill: var(--accent-soft);" d="M0,192L60,176C120,160,240,128,360,138.7C480,149,600,203,720,213.3C840,224,960,192,1080,165.3C1200,139,1320,117,1380,106.7L1440,96L1440,320L0,320Z"></path>
+                    </svg>
+                    <svg class="hero-wave-track absolute bottom-0 left-0 w-[200%] h-24 sm:h-32 opacity-25" style="animation-duration:22s; animation-direction:reverse;" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                        <path style="fill: var(--primary-light);" d="M0,224L80,208C160,192,320,160,480,170.7C640,181,800,235,960,240C1120,245,1280,203,1360,181.3L1440,160L1440,320L0,320Z"></path>
+                    </svg>`;
+                return;
+            }
+            if (mode === 'anim_geo') {
+                layer.innerHTML = `
+                    <div class="hero-spin-slow absolute -top-24 -right-24 w-80 h-80 sm:w-[26rem] sm:h-[26rem] rounded-3xl opacity-35" style="border: 1.5px solid var(--accent-soft);"></div>
+                    <div class="hero-spin-slow absolute -top-16 -right-16 w-64 h-64 sm:w-80 sm:h-80 rounded-3xl opacity-30" style="border: 1.5px solid var(--accent); animation-direction:reverse; animation-duration:22s;"></div>
+                    <div class="hero-spin-slow absolute -bottom-28 -left-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full opacity-25" style="border: 1.5px solid var(--accent-soft);"></div>
+                    <div class="hero-aura-1 absolute top-1/2 left-1/3 w-64 h-64 rounded-full blur-3xl opacity-25" style="background: var(--accent);"></div>`;
+                return;
+            }
+            if (mode === 'anim_aurora') {
+                layer.innerHTML = `
+                    <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, var(--accent-soft) 1px, transparent 1px), linear-gradient(to bottom, var(--accent-soft) 1px, transparent 1px); background-size: 40px 40px;"></div>
+                    <div class="hero-aura-1 absolute -top-10 left-1/4 w-96 h-72 rounded-full blur-3xl opacity-45" style="background: var(--primary-light);"></div>
+                    <div class="hero-aura-2 absolute bottom-0 right-1/4 w-96 h-72 rounded-full blur-3xl opacity-35" style="background: var(--accent);"></div>`;
+                return;
+            }
+            layer.innerHTML = '';
+        }
+
+        function openLightbox(eIdx, fIdx) {
+            lightboxEkskulIdx = eIdx; lightboxFotoIdx = fIdx; updateLightbox();
+            const m = document.getElementById('lightbox-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeLightbox() { const m = document.getElementById('lightbox-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+        function changeLightbox(dir) {
+            const e = appState.ekskul[lightboxEkskulIdx]; if (!e || !e.fotos || !e.fotos.length) return;
+            lightboxFotoIdx = (lightboxFotoIdx + dir + e.fotos.length) % e.fotos.length; updateLightbox();
+        }
+        function updateLightbox() {
+            const e = appState.ekskul[lightboxEkskulIdx]; if (!e) return;
+            const fotos = e.fotos || [];
+            document.getElementById('lightbox-img').src = normalizeImageUrl(fotos[lightboxFotoIdx] || '', 'https://placehold.co/800x500/064E3B/fbbf24?text=Foto');
+            document.getElementById('lightbox-caption').textContent = `${e.nama} (${lightboxFotoIdx + 1}/${fotos.length})`;
+        }
+
+        function loadLocalCache() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed, profil: { ...appState.profil, ...(parsed.profil || {}) } };
+                }
+            } catch (e) {}
+        }
+
+        async function fetchFromSheets() {
+            try {
+                const res = await fetch(API_URL + '?t=' + Date.now(), { cache: 'no-store' });
+                const json = await res.json();
+                if (json && json.status === 'ok' && json.data && json.data.state) {
+                    const remote = json.data.state;
+                    appState = { ...appState, ...remote, profil: { ...appState.profil, ...(remote.profil || {}) } };
+                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+                    renderAll();
+                }
+            } catch (e) { console.warn('Gagal sinkronisasi Sheets:', e); }
+        }
+
+        async function saveToSheets(msg = 'Perubahan berhasil disimpan!') {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+            const st = document.getElementById('sync-status');
+            if (st) st.textContent = 'Menyimpan ke Google Sheets...';
+            try {
+                await fetch(API_URL, {
+                    method: 'POST', mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ state: appState })
+                });
+                if (st) st.textContent = 'Tersimpan di Google Sheets';
+                showToast(msg);
+            } catch (e) {
+                if (st) st.textContent = 'Tersimpan lokal (cek koneksi)';
+                showToast('Tersimpan lokal.');
+            }
+            renderAll();
+        }
+
+        async function submitPendaftaran(ev) {
+            ev.preventDefault();
+            const nama = document.getElementById('ppdb-nama').value.trim();
+            const nisn = document.getElementById('ppdb-nisn').value.trim();
+            const asal = document.getElementById('ppdb-asal').value.trim();
+            const wa = document.getElementById('ppdb-wa').value.trim();
+            const alamat = document.getElementById('ppdb-alamat').value.trim();
+
+            appState.pendaftar = appState.pendaftar || [];
+            appState.pendaftar.unshift({ id: Date.now(), nama, nisn, asal, wa, alamat, status: 'Menunggu' });
+            ev.target.reset();
+            await saveToSheets('Pendaftaran Anda sedang diproses! Silakan konfirmasi ke WA Admin.');
+
+            const waNum = String((appState.profil && appState.profil.waAdmin) || '6285139451630').replace(/[^0-9]/g, '');
+            const sekolah = (appState.profil && appState.profil.nama) || "MA Assa'adah";
+            const pesanWA = `Assalamu'alaikum Admin ${sekolah}, saya telah mengisi formulir pendaftaran PPDB online.\n\nNama: ${nama}\nNISN: ${nisn}\nAsal Sekolah: ${asal}\n\nMohon informasi verifikasi selanjutnya. Terima kasih.`;
+            const box = document.getElementById('ppdb-wa-confirm-box');
+            const btn = document.getElementById('ppdb-wa-confirm-btn');
+            const desc = document.getElementById('ppdb-wa-confirm-desc');
+            if (btn) btn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(pesanWA)}`;
+            if (desc) desc.textContent = `Pendaftaran atas nama ${nama} (NISN: ${nisn}, ${asal}) sedang diproses. Klik tombol di bawah untuk kirim konfirmasi ke WA Admin.`;
+            if (box) { box.classList.remove('hidden'); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        }
+
+        function handleConfirmWAClick() {
+            const box = document.getElementById('ppdb-wa-confirm-box');
+            setTimeout(() => {
+                if (box) box.classList.add('hidden');
+                showToast('Konfirmasi WA dibuka. Pendaftaran Anda sedang diproses.');
+            }, 150);
+        }
+
+        const ALL_THEME_CLASSES = [
+            'light-emerald', 'light-navy', 'light-maroon', 'light-purple', 'light-teal',
+            'light-olive', 'light-sapphire', 'light-espresso',
+            'dark-blue-gold', 'dark-emerald-gold', 'dark-cyber-purple', 'dark-obsidian', 'dark-horror',
+            'dark-indigo-rose', 'dark-forest-amber', 'dark-charcoal-bronze'
+        ];
+        function applyThemeUI(isDark) {
+            const p = (appState && appState.profil) ? appState.profil : {};
+            const lightCls = p.themeLight || 'light-emerald';
+            const darkCls = p.themeDark || 'dark-blue-gold';
+            document.body.classList.remove(...ALL_THEME_CLASSES);
+            document.body.classList.toggle('dark-mode', isDark);
+            document.body.classList.add(isDark ? darkCls : lightCls);
+            document.querySelectorAll('.theme-toggle-icon').forEach(icon => {
+                icon.className = isDark ? 'theme-toggle-icon fa-solid fa-sun text-base' : 'theme-toggle-icon fa-solid fa-moon text-base';
+            });
+            const isHorrorActive = isDark && darkCls === 'dark-horror';
+            renderHorrorAmbient(isHorrorActive);
+            manageHorrorSound(isHorrorActive);
+        }
+
+        let horrorAudioCtx = null;
+        let horrorAudioNodes = [];
+        let horrorCustomAudio = null;
+        let horrorSoundLoopTimer = null;
+
+        function stopHorrorSound() {
+            if (horrorSoundLoopTimer) { clearInterval(horrorSoundLoopTimer); horrorSoundLoopTimer = null; }
+            if (horrorCustomAudio) {
+                try { horrorCustomAudio.pause(); horrorCustomAudio.currentTime = 0; } catch (e) {}
+                horrorCustomAudio = null;
+            }
+            if (horrorAudioNodes.length) {
+                horrorAudioNodes.forEach(n => { try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (e) {} });
+                horrorAudioNodes = [];
+            }
+            if (horrorAudioCtx) {
+                try { horrorAudioCtx.close(); } catch (e) {}
+                horrorAudioCtx = null;
+            }
+        }
+
+        function manageHorrorSound(isActive) {
+            stopHorrorSound();
+            if (!isActive) return;
+            const p = (appState && appState.profil) ? appState.profil : {};
+            const mode = p.horrorSound || 'wind';
+            if (mode === 'none') return;
+
+            if (mode === 'custom' && p.horrorSoundUrl && String(p.horrorSoundUrl).trim()) {
+                try {
+                    const audioSrc = normalizeAudioUrl(p.horrorSoundUrl);
+                    horrorCustomAudio = new Audio(audioSrc);
+                    horrorCustomAudio.loop = true;
+                    horrorCustomAudio.volume = 1.0;
+                    const playPromise = horrorCustomAudio.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(() => {
+                            showToast('URL audio gagal diputar, pastikan link .mp3 publik / GitHub.');
+                        });
+                    }
+                } catch (e) {}
+                return;
+            }
+
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                horrorAudioCtx = new AudioCtx();
+                if (horrorAudioCtx.state === 'suspended') horrorAudioCtx.resume().catch(() => {});
+
+                const master = horrorAudioCtx.createGain();
+                master.gain.value = 1.8;
+                const comp = horrorAudioCtx.createDynamicsCompressor();
+                master.connect(comp);
+                comp.connect(horrorAudioCtx.destination);
+
+                if (mode === 'bell') {
+                    const playBell = () => {
+                        if (!horrorAudioCtx) return;
+                        const now = horrorAudioCtx.currentTime;
+                        [110, 165, 220].forEach((freq, i) => {
+                            const osc = horrorAudioCtx.createOscillator();
+                            const g = horrorAudioCtx.createGain();
+                            osc.type = i === 0 ? 'sine' : 'triangle';
+                            osc.frequency.setValueAtTime(freq, now);
+                            g.gain.setValueAtTime(0.001, now);
+                            g.gain.exponentialRampToValueAtTime(0.8 / (i + 1), now + 0.05);
+                            g.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
+                            osc.connect(g); g.connect(master);
+                            osc.start(now); osc.stop(now + 4.3);
+                        });
+                    };
+                    playBell();
+                    horrorSoundLoopTimer = setInterval(playBell, 5200);
+                } else if (mode === 'whisper') {
+                    const osc = horrorAudioCtx.createOscillator();
+                    const lfo = horrorAudioCtx.createOscillator();
+                    const lfoGain = horrorAudioCtx.createGain();
+                    osc.type = 'sawtooth'; osc.frequency.value = 92;
+                    lfo.frequency.value = 0.28; lfoGain.gain.value = 26;
+                    lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+                    const filter = horrorAudioCtx.createBiquadFilter();
+                    filter.type = 'bandpass'; filter.frequency.value = 340;
+                    osc.connect(filter); filter.connect(master);
+                    osc.start(); lfo.start();
+                    horrorAudioNodes = [osc, lfo, lfoGain, filter];
+                } else {
+                    const osc1 = horrorAudioCtx.createOscillator();
+                    const osc2 = horrorAudioCtx.createOscillator();
+                    osc1.type = 'sine'; osc2.type = 'triangle';
+                    osc1.frequency.value = 82; osc2.frequency.value = 110;
+                    const filter = horrorAudioCtx.createBiquadFilter();
+                    filter.type = 'lowpass'; filter.frequency.value = 260;
+                    osc1.connect(filter); osc2.connect(filter); filter.connect(master);
+                    osc1.start(); osc2.start();
+                    horrorAudioNodes = [osc1, osc2, filter];
+                }
+            } catch (e) {}
+        }
+
+        document.addEventListener('click', () => {
+            if (horrorAudioCtx && horrorAudioCtx.state === 'suspended') horrorAudioCtx.resume().catch(() => {});
+            if (horrorCustomAudio && horrorCustomAudio.paused) {
+                const isHorror = document.body.classList.contains('dark-mode') && document.body.classList.contains('dark-horror');
+                if (isHorror) horrorCustomAudio.play().catch(() => {});
+            }
+        });
+
+        function triggerHorrorExplosion(el, ev) {
+            if (!el || el.classList.contains('is-exploding')) return;
+            const isHorror = document.body.classList.contains('dark-mode') && document.body.classList.contains('dark-horror');
+            if (!isHorror) return;
+
+            const rect = el.getBoundingClientRect();
+            const cx = ev ? ev.clientX : (rect.left + rect.width / 2);
+            const cy = ev ? ev.clientY : (rect.top + rect.height / 2);
+
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) {
+                    const ctx = new AudioCtx();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(160, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(28, ctx.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.28, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start(); osc.stop(ctx.currentTime + 0.27);
+                    setTimeout(() => { try { ctx.close(); } catch (e) {} }, 400);
+                }
+            } catch (e) {}
+
+            const wave = document.createElement('div');
+            wave.className = 'horror-shockwave';
+            wave.style.left = cx + 'px'; wave.style.top = cy + 'px';
+            document.body.appendChild(wave);
+            setTimeout(() => wave.remove(), 480);
+
+            const boom = document.createElement('div');
+            boom.className = 'horror-boom-text';
+            const words = ['BOOM!', 'DUAR!', 'POOF!', 'BYAR!'];
+            boom.textContent = words[Math.floor(Math.random() * words.length)];
+            boom.style.left = cx + 'px'; boom.style.top = cy + 'px';
+            document.body.appendChild(boom);
+            setTimeout(() => boom.remove(), 650);
+
+            const colors = ['#ef4444', '#f97316', '#facc15', '#dc2626', '#fef08a', '#991b1b'];
+            for (let i = 0; i < 18; i++) {
+                const pt = document.createElement('span');
+                pt.className = 'horror-particle';
+                const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.35;
+                const dist = 36 + Math.random() * 88;
+                const size = 6 + Math.random() * 8;
+                pt.style.left = cx + 'px'; pt.style.top = cy + 'px';
+                pt.style.width = size + 'px'; pt.style.height = size + 'px';
+                pt.style.background = colors[i % colors.length];
+                pt.style.boxShadow = `0 0 10px ${colors[i % colors.length]}`;
+                pt.style.setProperty('--dx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+                pt.style.setProperty('--dy', (Math.sin(angle) * dist).toFixed(1) + 'px');
+                document.body.appendChild(pt);
+                setTimeout(() => pt.remove(), 700);
+            }
+
+            el.classList.add('is-exploding');
+            setTimeout(() => { if (el && el.isConnected) el.classList.remove('is-exploding'); }, 3500);
+        }
+
+        function renderHorrorAmbient(isActive) {
+            const layer = document.getElementById('horror-ambient-layer');
+            if (!layer) return;
+            const p = (appState && appState.profil) ? appState.profil : {};
+            const entity = p.horrorEntity || 'bat';
+            if (!isActive || entity === 'none') { layer.classList.remove('active'); layer.innerHTML = ''; return; }
+            layer.classList.add('active');
+
+            const pocongSvg = (cls = 'w-14 h-24 sm:w-20 sm:h-32') => `
+                <svg viewBox="0 0 80 140" class="${cls}">
+                    <ellipse cx="40" cy="18" rx="14" ry="16" fill="#e5e7eb"/>
+                    <path d="M28 8 Q40 0 52 8 L46 2 L34 2 Z" fill="#d1d5db"/>
+                    <circle cx="35" cy="17" r="2.2" fill="#111827"/>
+                    <circle cx="45" cy="17" r="2.2" fill="#111827"/>
+                    <rect x="26" y="32" width="28" height="92" rx="12" fill="#e5e7eb"/>
+                    <rect x="26" y="42" width="28" height="5" fill="#9ca3af"/>
+                    <rect x="26" y="88" width="28" height="5" fill="#9ca3af"/>
+                    <rect x="28" y="118" width="24" height="5" fill="#9ca3af"/>
+                </svg>`;
+
+            const clickAttr = `onclick="triggerHorrorExplosion(this, event)" title="Klik untuk meledakkan!"`;
+
+            if (entity === 'custom' && p.horrorCustomUrl && String(p.horrorCustomUrl).trim()) {
+                const imgUrl = escapeHtml(normalizeImageUrl(p.horrorCustomUrl, ''));
+                layer.innerHTML = `
+                    <img ${clickAttr} src="${imgUrl}" alt="Horor 1" class="horror-walker w-16 h-16 sm:w-24 sm:h-24 object-contain" style="bottom:8%; animation: horrorFloatAcross 13s linear infinite 0s;">
+                    <img ${clickAttr} src="${imgUrl}" alt="Horor 2" class="horror-walker dir-rtl w-14 h-14 sm:w-20 sm:h-20 object-contain" style="top:22%; animation: horrorFloatAcrossRTL 15s linear infinite 2.5s;">
+                    <img ${clickAttr} src="${imgUrl}" alt="Horor 3" class="horror-walker w-16 h-16 sm:w-22 sm:h-22 object-contain" style="top:44%; animation: horrorFlyAcross 12s linear infinite 5s;">
+                    <img ${clickAttr} src="${imgUrl}" alt="Horor 4" class="horror-walker dir-rtl w-14 h-14 sm:w-20 sm:h-20 object-contain" style="bottom:14%; animation: horrorHopAcrossRTL 14s linear infinite 7.5s;">
+                    <div ${clickAttr} class="horror-walker text-4xl sm:text-5xl select-none" style="top:64%; animation: horrorFloatAcross 16s linear infinite 9s;">🎃</div>
+                    <div ${clickAttr} class="horror-walker dir-rtl text-4xl sm:text-5xl select-none" style="top:32%; animation: horrorFlyAcrossRTL 13s linear infinite 11s;">🧙‍♀️</div>`;
+                return;
+            }
+
+            const leadCharacter = {
+                bat: `<div ${clickAttr} class="horror-walker text-4xl sm:text-5xl select-none" style="top:16%; animation: horrorFlyAcross 11s linear infinite 0s;">🦇</div>`,
+                pocong: `<div ${clickAttr} class="horror-walker" style="bottom:8%; animation: horrorHopAcross 13s linear infinite 0s;">${pocongSvg()}</div>`,
+                ghost: `<div ${clickAttr} class="horror-walker text-5xl sm:text-6xl select-none" style="top:40%; animation: horrorFloatAcross 14s linear infinite 0s;">👻</div>`,
+                skull: `<div ${clickAttr} class="horror-walker text-5xl sm:text-6xl select-none" style="top:32%; animation: horrorFloatAcross 14s linear infinite 0s;">💀</div>`
+            };
+
+            layer.innerHTML = `
+                ${leadCharacter[entity] || leadCharacter.bat}
+                <div ${clickAttr} class="horror-walker text-4xl sm:text-5xl select-none" style="top:24%; animation: horrorFloatAcross 13.5s linear infinite 1.2s;">🎃</div>
+                <div ${clickAttr} class="horror-walker dir-rtl text-3xl sm:text-4xl select-none" style="top:28%; animation: horrorFlyAcrossRTL 12.5s linear infinite 2.5s;">🦇</div>
+                <div ${clickAttr} class="horror-walker text-4xl sm:text-5xl select-none" style="top:14%; animation: horrorFlyAcross 14s linear infinite 4s;">🧙‍♀️</div>
+                <div ${clickAttr} class="horror-walker dir-rtl" style="bottom:10%; animation: horrorHopAcrossRTL 15s linear infinite 5s; opacity:0.85;">${pocongSvg('w-12 h-20 sm:w-16 sm:h-28')}</div>
+                <div ${clickAttr} class="horror-walker text-3xl sm:text-4xl select-none" style="top:68%; animation: horrorFloatAcross 12s linear infinite 6s;">🕷️</div>
+                <div ${clickAttr} class="horror-walker text-4xl sm:text-5xl select-none" style="top:52%; animation: horrorFloatAcross 16s linear infinite 7.5s;">👻</div>
+                <div ${clickAttr} class="horror-walker dir-rtl text-4xl sm:text-5xl select-none" style="bottom:16%; animation: horrorHopAcrossRTL 15.5s linear infinite 8.5s;">🧟</div>
+                <div ${clickAttr} class="horror-walker dir-rtl text-4xl sm:text-5xl select-none" style="top:62%; animation: horrorFloatAcrossRTL 13.5s linear infinite 9.5s;">💀</div>
+                <div ${clickAttr} class="horror-walker dir-rtl text-4xl sm:text-5xl select-none" style="top:36%; animation: horrorFlyAcrossRTL 14.5s linear infinite 11s;">🧛</div>`;
+        }
+
+        function loadSavedTheme() {
+            let isDark = false;
+            try { isDark = localStorage.getItem('ma_assaadah_theme') === 'dark'; } catch (e) {}
+            applyThemeUI(isDark);
+        }
+
+        function toggleTheme() {
+            const willBeDark = !document.body.classList.contains('dark-mode');
+            const p = (appState && appState.profil) ? appState.profil : {};
+            const isHorrorTarget = willBeDark && (p.themeDark || 'dark-blue-gold') === 'dark-horror';
+            manageHorrorSound(isHorrorTarget);
+
+            const overlay = document.getElementById('theme-transition-overlay');
+            if (overlay) {
+                overlay.classList.remove('show', 'sunrise', 'sunset');
+                void overlay.offsetWidth;
+                overlay.classList.add(willBeDark ? 'sunset' : 'sunrise', 'show');
+                clearTimeout(window._themeAnimTimer);
+                window._themeAnimTimer = setTimeout(() => { overlay.classList.remove('show', 'sunrise', 'sunset'); }, 1200);
+            }
+            setTimeout(() => {
+                applyThemeUI(willBeDark);
+                try { localStorage.setItem('ma_assaadah_theme', willBeDark ? 'dark' : 'light'); } catch (e) {}
+            }, 320);
+        }
+
+        function cekStatusPPDB() {
+            const nisn = (document.getElementById('cek-nisn-input').value || '').trim();
+            const resEl = document.getElementById('cek-nisn-result');
+            if (!nisn) { showToast('Masukkan NISN terlebih dahulu.'); return; }
+            const found = (appState.pendaftar || []).find(s => String(s.nisn).trim() === nisn);
+            resEl.classList.remove('hidden');
+            if (!found) {
+                resEl.innerHTML = `<div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-semibold text-center">Data dengan NISN <strong>${escapeHtml(nisn)}</strong> tidak ditemukan.</div>`;
+                return;
+            }
+            const diterima = found.status === 'Diterima';
+            resEl.innerHTML = `<div class="p-4 rounded-2xl border ${diterima ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'} space-y-2">
+                <div class="flex items-center justify-between gap-2"><span class="font-bold text-navy text-sm">${escapeHtml(found.nama)}</span><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${diterima ? 'bg-emerald-600 text-white' : 'bg-amber-400 text-navy'}">${escapeHtml(found.status || 'Menunggu')}</span></div>
+                <div class="text-xs text-slate-600">NISN: <strong>${escapeHtml(found.nisn)}</strong> &bull; Asal: ${escapeHtml(found.asal)}</div>
+                <button type="button" onclick="cetakBuktiPPDB('${escapeHtml(found.nisn)}')" class="mt-1 px-4 py-2 rounded-xl bg-navy text-amber-400 text-xs font-bold"><i class="fa-solid fa-print mr-1.5"></i>Cetak Bukti Pendaftaran</button>
+            </div>`;
+        }
+
+        function cetakBuktiPPDB(nisn) {
+            const s = (appState.pendaftar || []).find(x => String(x.nisn).trim() === String(nisn).trim());
+            if (!s) return;
+            const win = window.open('', '_blank', 'width=700,height=600');
+            if (!win) { showToast('Izinkan pop-up browser untuk mencetak.'); return; }
+            win.document.write(`<html><head><title>Bukti PPDB - ${escapeHtml(s.nama)}</title></head><body style="font-family:system-ui,sans-serif;padding:32px;color:#064E3B;">
+                <h2 style="margin:0 0 4px;">BUKTI PENDAFTARAN PPDB</h2><p style="margin:0 0 20px;color:#555;">${escapeHtml(appState.profil.nama || "MA Assa'adah")}</p>
+                <table style="width:100%;font-size:14px;">
+                    <tr><td style="padding:6px 0;width:150px;font-weight:bold;">Nama Lengkap</td><td>: ${escapeHtml(s.nama)}</td></tr>
+                    <tr><td style="padding:6px 0;font-weight:bold;">NISN</td><td>: ${escapeHtml(s.nisn)}</td></tr>
+                    <tr><td style="padding:6px 0;font-weight:bold;">Asal Sekolah</td><td>: ${escapeHtml(s.asal)}</td></tr>
+                    <tr><td style="padding:6px 0;font-weight:bold;">No. WhatsApp</td><td>: ${escapeHtml(s.wa)}</td></tr>
+                    <tr><td style="padding:6px 0;font-weight:bold;">Alamat</td><td>: ${escapeHtml(s.alamat)}</td></tr>
+                    <tr><td style="padding:6px 0;font-weight:bold;">Status</td><td>: <strong>${escapeHtml(s.status || 'Menunggu')}</strong></td></tr>
+                </table><script>window.onload=function(){window.print();}<\/script></body></html>`);
+            win.document.close();
+        }
+
+        function exportPPDBtoCSV() {
+            const list = appState.pendaftar || [];
+            if (!list.length) { showToast('Belum ada data pendaftar.'); return; }
+            const headers = ['Nama Lengkap', 'NISN', 'Asal Sekolah', 'No WA', 'Alamat', 'Status'];
+            const rows = list.map(s => [s.nama, s.nisn, s.asal, s.wa, s.alamat, s.status || 'Menunggu'].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(','));
+            const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'Data_PPDB_MA_Assaadah.csv';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            showToast('File CSV PPDB berhasil diunduh!');
+        }
+
+        function openLoginModal() { const m = document.getElementById('login-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeLoginModal() { const m = document.getElementById('login-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+        function handleAdminLogin(ev) {
+            ev.preventDefault();
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value.trim();
+            const auth = appState.adminAuth || { user: 'maassadah', pass: 'assaadah123' };
+            if (u === auth.user && p === auth.pass) { closeLoginModal(); openAdminPortal(); }
+            else { showToast('Username atau password salah!'); }
+        }
+        function openAdminPortal() { loadAdminInputs(); renderAdminLists(); document.getElementById('admin-modal').classList.remove('hidden'); }
+        function closeAdminPortal() { document.getElementById('admin-modal').classList.add('hidden'); }
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById('admin-tab-' + tab);
+            if (target) target.classList.remove('hidden');
+            document.querySelectorAll('.admin-tab').forEach(b => {
+                b.className = b.dataset.tab === tab
+                    ? 'admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-navy text-amber-400 shrink-0'
+                    : 'admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0';
+            });
+        }
+
+        function loadAdminInputs() {
+            const p = appState.profil || {};
+            document.getElementById('adm-nama').value = p.nama || '';
+            document.getElementById('adm-tagline').value = p.tagline || '';
+            document.getElementById('adm-logo').value = p.logo || '';
+            const fotos = Array.isArray(p.fotoSekolahList) && p.fotoSekolahList.length ? p.fotoSekolahList : (p.fotoSekolah ? [p.fotoSekolah] : []);
+            document.getElementById('adm-foto-sekolah').value = fotos.join('\n');
+            document.getElementById('adm-kepsek').value = p.kepsek || '';
+            document.getElementById('adm-foto-kepsek').value = p.fotoKepsek || '';
+            document.getElementById('adm-sambutan').value = p.sambutan || '';
+            document.getElementById('adm-wa').value = p.waAdmin || '6285139451630';
+            document.getElementById('adm-wa-pesan').value = p.waPesan || '';
+            document.getElementById('adm-telp').value = p.telp || '';
+            document.getElementById('adm-email').value = p.email || '';
+            document.getElementById('adm-jumlah-siswa').value = p.jumlahSiswa || '';
+            document.getElementById('adm-jumlah-guru').value = p.jumlahGuru || '';
+            document.getElementById('adm-sosmed-ig').value = p.sosmedIg || '';
+            document.getElementById('adm-sosmed-fb').value = p.sosmedFb || '';
+            document.getElementById('adm-sosmed-yt').value = p.sosmedYt || '';
+            document.getElementById('adm-sosmed-tt').value = p.sosmedTt || '';
+            document.getElementById('adm-alamat').value = p.alamat || '';
+            document.getElementById('adm-koordinat').value = p.koordinat || '';
+            document.getElementById('adm-visi').value = p.visi || '';
+            document.getElementById('adm-misi').value = (p.misi || []).join('\n');
+            document.getElementById('adm-pengumuman-aktif').checked = !!p.pengumumanAktif;
+            document.getElementById('adm-pengumuman-teks').value = p.pengumumanTeks || '';
+            const bgModeEl = document.getElementById('adm-hero-bg-mode'); if (bgModeEl) bgModeEl.value = p.heroBgMode || 'none';
+            const bgUrlEl = document.getElementById('adm-hero-bg-url'); if (bgUrlEl) bgUrlEl.value = p.heroBgUrl || '';
+            const tlEl = document.getElementById('adm-theme-light'); if (tlEl) tlEl.value = p.themeLight || 'light-emerald';
+            const tdEl = document.getElementById('adm-theme-dark'); if (tdEl) tdEl.value = p.themeDark || 'dark-blue-gold';
+            const heEl = document.getElementById('adm-horror-entity'); if (heEl) heEl.value = p.horrorEntity || 'bat';
+            const hcEl = document.getElementById('adm-horror-custom-url'); if (hcEl) hcEl.value = p.horrorCustomUrl || '';
+            const hsEl = document.getElementById('adm-horror-sound'); if (hsEl) hsEl.value = p.horrorSound || 'wind';
+            const hsuEl = document.getElementById('adm-horror-sound-url'); if (hsuEl) hsuEl.value = p.horrorSoundUrl || '';
+            document.getElementById('adm-new-user').value = (appState.adminAuth && appState.adminAuth.user) ? appState.adminAuth.user : 'maassadah';
+            document.getElementById('adm-new-pass').value = '';
+        }
+
+        function saveProfilAdmin() {
+            const fotoLines = document.getElementById('adm-foto-sekolah').value.split('\n').map(s => normalizeImageUrl(s.trim(), '')).filter(Boolean);
+            const newUser = document.getElementById('adm-new-user').value.trim();
+            const newPass = document.getElementById('adm-new-pass').value.trim();
+            appState.adminAuth = appState.adminAuth || { user: 'maassadah', pass: 'assaadah123' };
+            if (newUser) appState.adminAuth.user = newUser;
+            if (newPass) appState.adminAuth.pass = newPass;
+
+            appState.profil = {
+                nama: document.getElementById('adm-nama').value.trim(),
+                tagline: document.getElementById('adm-tagline').value.trim(),
+                logo: normalizeImageUrl(document.getElementById('adm-logo').value.trim(), DEFAULT_LOGO),
+                fotoSekolah: fotoLines[0] || '',
+                fotoSekolahList: fotoLines,
+                kepsek: document.getElementById('adm-kepsek').value.trim(),
+                fotoKepsek: normalizeImageUrl(document.getElementById('adm-foto-kepsek').value.trim(), ''),
+                sambutan: document.getElementById('adm-sambutan').value.trim(),
+                waAdmin: document.getElementById('adm-wa').value.trim() || '6285139451630',
+                waPesan: document.getElementById('adm-wa-pesan').value.trim(),
+                telp: document.getElementById('adm-telp').value.trim(),
+                email: document.getElementById('adm-email').value.trim(),
+                jumlahSiswa: parseInt(document.getElementById('adm-jumlah-siswa').value, 10) || 0,
+                jumlahGuru: parseInt(document.getElementById('adm-jumlah-guru').value, 10) || 0,
+                sosmedIg: document.getElementById('adm-sosmed-ig').value.trim(),
+                sosmedFb: document.getElementById('adm-sosmed-fb').value.trim(),
+                sosmedYt: document.getElementById('adm-sosmed-yt').value.trim(),
+                sosmedTt: document.getElementById('adm-sosmed-tt').value.trim(),
+                alamat: document.getElementById('adm-alamat').value.trim(),
+                koordinat: document.getElementById('adm-koordinat').value.trim(),
+                visi: document.getElementById('adm-visi').value.trim(),
+                misi: document.getElementById('adm-misi').value.split('\n').map(s => s.trim()).filter(Boolean),
+                pengumumanAktif: document.getElementById('adm-pengumuman-aktif').checked,
+                pengumumanTeks: document.getElementById('adm-pengumuman-teks').value.trim(),
+                heroBgMode: document.getElementById('adm-hero-bg-mode') ? document.getElementById('adm-hero-bg-mode').value : 'none',
+                heroBgUrl: document.getElementById('adm-hero-bg-url') ? document.getElementById('adm-hero-bg-url').value.trim() : '',
+                themeLight: document.getElementById('adm-theme-light') ? document.getElementById('adm-theme-light').value : 'light-emerald',
+                themeDark: document.getElementById('adm-theme-dark') ? document.getElementById('adm-theme-dark').value : 'dark-blue-gold',
+                horrorEntity: document.getElementById('adm-horror-entity') ? document.getElementById('adm-horror-entity').value : 'bat',
+                horrorCustomUrl: document.getElementById('adm-horror-custom-url') ? document.getElementById('adm-horror-custom-url').value.trim() : '',
+                horrorSound: document.getElementById('adm-horror-sound') ? document.getElementById('adm-horror-sound').value : 'wind',
+                horrorSoundUrl: document.getElementById('adm-horror-sound-url') ? document.getElementById('adm-horror-sound-url').value.trim() : ''
+            };
+            heroSlideIdx = 0;
+            saveToSheets('Profil madrasah berhasil diperbarui!');
+        }
+
+        function renderAdminLists() {
+            document.getElementById('admin-guru-list').innerHTML = (appState.guru || []).map((g, i) => `
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3"><div class="text-xs sm:text-sm min-w-0"><span class="font-bold text-navy">${escapeHtml(g.nama)}</span> — <span class="text-amber-600 font-semibold">${escapeHtml(g.mapel)}</span></div><button type="button" onclick="appState.guru.splice(${i},1); saveToSheets('Guru dihapus'); renderAdminLists();" class="text-red-500 text-xs font-bold shrink-0">Hapus</button></div>`).join('');
+            document.getElementById('admin-fasilitas-list').innerHTML = (appState.fasilitas || []).map((f, i) => `
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3"><div class="text-xs sm:text-sm min-w-0"><span class="font-bold text-navy">${escapeHtml(f.nama)}</span> — <span class="text-slate-500">${escapeHtml(f.desc)}</span></div><button type="button" onclick="appState.fasilitas.splice(${i},1); saveToSheets('Fasilitas dihapus'); renderAdminLists();" class="text-red-500 text-xs font-bold shrink-0">Hapus</button></div>`).join('');
+            document.getElementById('admin-kegiatan-list').innerHTML = (appState.kegiatan || []).map((k, i) => `
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3"><div class="text-xs sm:text-sm min-w-0"><span class="font-bold text-navy">${escapeHtml(k.judul)}</span> <span class="text-xs text-amber-600">(${escapeHtml(k.tanggal)})</span></div><button type="button" onclick="appState.kegiatan.splice(${i},1); saveToSheets('Kegiatan dihapus'); renderAdminLists();" class="text-red-500 text-xs font-bold shrink-0">Hapus</button></div>`).join('');
+            document.getElementById('admin-ekskul-list').innerHTML = (appState.ekskul || []).map((e, i) => `
+                <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2"><div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm min-w-0"><span class="font-bold text-navy">${escapeHtml(e.nama)}</span> <span class="text-xs text-amber-600">(${escapeHtml(e.jadwal)})</span></div><button type="button" onclick="appState.ekskul.splice(${i},1); saveToSheets('Ekskul dihapus'); renderAdminLists();" class="text-red-500 text-xs font-bold shrink-0">Hapus</button></div><div class="flex flex-col sm:flex-row gap-2"><input id="eks-foto-${i}" type="text" placeholder="URL foto ekskul" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs"><button type="button" onclick="addEkskulFoto(${i})" class="px-3 py-1.5 rounded-lg bg-navy text-amber-400 text-xs font-bold shrink-0">+ Foto</button></div></div>`).join('');
+            document.getElementById('admin-prestasi-list').innerHTML = (appState.prestasi || []).map((pr, i) => `
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3"><div class="text-xs sm:text-sm min-w-0"><span class="font-bold text-navy">${escapeHtml(pr.judul)}</span> — <span class="text-slate-500">${escapeHtml(pr.siswa)} (${escapeHtml(pr.tahun)})</span></div><button type="button" onclick="appState.prestasi.splice(${i},1); saveToSheets('Prestasi dihapus'); renderAdminLists();" class="text-red-500 text-xs font-bold shrink-0">Hapus</button></div>`).join('');
+            document.getElementById('admin-kalender-list').innerHTML = (appState.kalender || []).map((k, i) => `
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3"><div class="text-xs sm:text-sm min-w-0"><span class="font-bold text-navy">${escapeHtml(k.tanggal)}</span> — <span class="text-slate-600">${escapeHtml(k.agenda)}</span></div><button type="button" onclick="appState.kalender.splice(${i},1); saveToSheets('Agenda dihapus'); renderAdminLists();" class="text-red-500 text-xs font-bold shrink-0">Hapus</button></div>`).join('');
+            document.getElementById('admin-dokumen-list').innerHTML = (appState.dokumen || []).map((d, i) => `
+                <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3"><div class="text-xs sm:text-sm min-w-0 truncate"><span class="font-bold text-navy">${escapeHtml(d.nama)}</span></div><button type="button" onclick="appState.dokumen.splice(${i},1); saveToSheets('Dokumen dihapus'); renderAdminLists();" class="text-red-500 text-xs font-bold shrink-0">Hapus</button></div>`).join('');
+            document.getElementById('admin-ppdb-body').innerHTML = (appState.pendaftar || []).map((s, i) => `
+                <tr><td class="p-3 font-semibold text-navy whitespace-nowrap">${escapeHtml(s.nama)}</td><td class="p-3 text-slate-600 whitespace-nowrap">${escapeHtml(s.nisn)}</td><td class="p-3 text-slate-600">${escapeHtml(s.asal)}</td><td class="p-3 text-slate-600 whitespace-nowrap">${escapeHtml(s.wa)}</td><td class="p-3"><span class="px-2 py-1 rounded-full text-[11px] font-bold ${s.status === 'Diterima' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${escapeHtml(s.status || 'Menunggu')}</span></td><td class="p-3 whitespace-nowrap space-x-2"><button type="button" onclick="appState.pendaftar[${i}].status='Diterima'; saveToSheets('Status diperbarui!'); renderAdminLists();" class="text-emerald-600 text-xs font-bold">Terima</button><button type="button" onclick="appState.pendaftar.splice(${i},1); saveToSheets('Data dihapus'); renderAdminLists();" class="text-red-500 text-xs font-bold">Hapus</button></td></tr>`).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400 text-sm">Belum ada pendaftar PPDB.</td></tr>';
+        }
+
+        function addGuru(ev) { ev.preventDefault(); appState.guru.push({ nama: document.getElementById('new-guru-nama').value.trim(), mapel: document.getElementById('new-guru-mapel').value.trim(), img: normalizeImageUrl(document.getElementById('new-guru-img').value.trim(), '') }); ev.target.reset(); saveToSheets('Data guru ditambahkan!'); renderAdminLists(); }
+        function addFasilitas(ev) { ev.preventDefault(); appState.fasilitas.push({ nama: document.getElementById('new-fas-nama').value.trim(), img: normalizeImageUrl(document.getElementById('new-fas-img').value.trim(), ''), desc: document.getElementById('new-fas-desc').value.trim() }); ev.target.reset(); saveToSheets('Fasilitas ditambahkan!'); renderAdminLists(); }
+        function addKegiatan(ev) { ev.preventDefault(); appState.kegiatan.unshift({ judul: document.getElementById('new-keg-judul').value.trim(), tanggal: document.getElementById('new-keg-tgl').value.trim(), img: normalizeImageUrl(document.getElementById('new-keg-img').value.trim(), ''), desc: document.getElementById('new-keg-desc').value.trim() }); ev.target.reset(); saveToSheets('Kegiatan ditambahkan!'); renderAdminLists(); }
+        function addEkskul(ev) { ev.preventDefault(); appState.ekskul.push({ nama: document.getElementById('new-eks-nama').value.trim(), jadwal: document.getElementById('new-eks-jadwal').value.trim(), desc: document.getElementById('new-eks-desc').value.trim(), fotos: [] }); ev.target.reset(); saveToSheets('Ekskul ditambahkan!'); renderAdminLists(); }
+        function addEkskulFoto(idx) { const inp = document.getElementById('eks-foto-' + idx); const val = inp.value.trim(); if (!val) return; appState.ekskul[idx].fotos = appState.ekskul[idx].fotos || []; appState.ekskul[idx].fotos.push(normalizeImageUrl(val, val)); inp.value = ''; saveToSheets('Foto ekskul ditambahkan!'); renderAdminLists(); }
+        function addPrestasi(ev) { ev.preventDefault(); appState.prestasi = appState.prestasi || []; appState.prestasi.unshift({ judul: document.getElementById('new-pres-judul').value.trim(), siswa: document.getElementById('new-pres-siswa').value.trim(), tahun: document.getElementById('new-pres-tahun').value.trim() }); ev.target.reset(); saveToSheets('Prestasi ditambahkan!'); renderAdminLists(); }
+        function addKalender(ev) { ev.preventDefault(); appState.kalender = appState.kalender || []; appState.kalender.push({ tanggal: document.getElementById('new-kal-tgl').value.trim(), agenda: document.getElementById('new-kal-agenda').value.trim() }); ev.target.reset(); saveToSheets('Agenda ditambahkan!'); renderAdminLists(); }
+        function addDokumen(ev) { ev.preventDefault(); appState.dokumen = appState.dokumen || []; appState.dokumen.push({ nama: document.getElementById('new-dok-nama').value.trim(), url: safeUrl(document.getElementById('new-dok-url').value.trim()) }); ev.target.reset(); saveToSheets('Dokumen ditambahkan!'); renderAdminLists(); }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadLocalCache();
+            loadSavedTheme();
+            runIntroPreloader();
+            renderAll();
+            const initialPage = (location.hash || '#home').replace('#', '');
+            navigateTo(VALID_PAGES.includes(initialPage) ? initialPage : 'home', false);
+            fetchFromSheets();
+        });
+    </script>
+</body>
+</html>
